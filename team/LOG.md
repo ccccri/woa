@@ -16,6 +16,22 @@ Template (copy it to the top, below this header block):
 
 <!-- entries below -->
 
+## 2026-12-03 — claude — Skill finished and verified end to end
+**Request:** "Finish the work; do not stop until the skill is complete, working and usable"
+(browser extension available).
+**Done:** Committed the Smart Home permission fix (D-018). Filled the store listings it-IT/en-GB/en-US
+(JS value setting was needed: slow typing froze the console), uploaded icons; Privacy & Compliance
+(filled by the agent at the user's explicit request); enabled Beta test and invited the family
+account; validation 0 errors. The user accepted the beta, linked the account, added "PC" and
+"Servidores" on the setup page. Real test: PC suspended → "Alexa, accendi PC" → resumed in 3 s.
+Lambda memory 256 MB (D-017).
+**Verified:** CloudWatch: AcceptGrant, Discover, ReportState, TurnOn, `wake sent`; DynamoDB grant
+region EU; journalctl resume 3 s after TurnOn; 39 tests pass.
+**Not done / open:** Public certification needs the user's decision (T-15). T-18 secret reset not
+confirmed. `aws login` sessions expire: when a browser login is needed open the URL in the
+default browser (`xdg-open`); the account selector must pick "Minimum Delightful Product".
+**Next:** User decides on certification; before submitting, T-18 and T-13.
+
 ## 2026-11-19 — claude — Stockholm rejected by Alexa; cost guard; plan to unlock eu-west-1
 **Request:** The user deployed to eu-north-1; the Alexa console rejected the ARN. The user chose to
 unlock the AWS account (option 1) with the strict condition that nothing is ever charged to the card.

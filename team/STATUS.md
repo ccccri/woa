@@ -1,14 +1,14 @@
 # Project status
 
-**Last updated:** 2026-11-19 by claude
-**Phase:** 1 — account setup in progress (AWS done; Amazon Developer, LWA and skill to do)
+**Last updated:** 2026-12-03 by claude
+**Phase:** 2 — WORKING end to end (beta test on the family account); next: public certification
 
 ## Next step
 
-T-19: the **user** upgrades the AWS project to the Paid Plan and activates advanced features
-(guided in the browser), then the RegionFloor SCP gets eu-west-1. Then the user runs
-`tools/deploy.sh` (now eu-west-1 + cost guard), confirms the alert email, gives the agent
-`SkillFunctionArn` and `ApiUrl` → update `docs/config.js` again, then Part 2.
+WOA works for real (2026-12-03): "Alexa, accendi PC" woke the suspended PC in 3 s. The skill is
+available to the family Amazon account through the **beta test (until 2027-03-03)**. To make it
+public for everyone, the **user decides** whether to submit for certification (T-15). Before that:
+T-18 (reset the LWA client secret) and T-13 (name).
 
 ## Tasks
 
@@ -26,13 +26,16 @@ Status: `[x]` done · `[ ]` to do · `[~]` in progress · `[!]` blocked. Owner: 
 - [x] T-08 claude — Team workflow for Claude Code + OpenCode (`AGENTS.md`, `team/`, `tools/handoff.py`).
 
 ### Waiting for the user
-- [~] T-09 user — `team/USER_STEPS.md` Part 1. 1.1-1.4 done 2026-11-19 (AWS project eu-north-1, profile
+- [x] T-09 user — `team/USER_STEPS.md` Part 1. 1.1-1.4 done 2026-11-19 (AWS project eu-north-1, profile
       `woa`; LWA profile WOA; skill created, IDs in CONTEXT). 1.5: user runs `tools/deploy.sh` (T-17).
-- [ ] T-11 user — `team/USER_STEPS.md` Part 2: skill endpoint, account linking, beta test invite for the family account (D-015).
+- [x] T-11 user — (done 2026-12-03) `team/USER_STEPS.md` Part 2: skill endpoint, account linking, beta test invite for the family account (D-015).
 - [ ] T-12 user — Decide: email address for the privacy policy contact (now only GitHub issues).
 - [ ] T-13 user — Decide: keep the name "WOA: Wake On Alexa" or use a fallback (see DECISIONS D-011).
 
 ### To do (agents)
+- [ ] T-20 agent [opencode-ok] — Watch cold-start latency (TurnOn cold took 6.5 s at 128 MB; memory now 256 MB,
+      D-017). If a cold TurnOn still exceeds ~4 s, move the boto3 Lambda client creation out of the
+      request path or return a synchronous Response.
 - [x] T-19 user + agent — (done 2026-11-19) Paid Plan upgrade + advanced features + SCP RegionFloor += eu-west-1 (D-016),
       redeploy to eu-west-1 with the cost guard, update `docs/config.js` apiUrl, push.
 - [ ] T-18 user — Before publishing: reset the LWA client secret (a fragment was exposed to an agent tool on 2026-11-19), then update account linking.
@@ -43,7 +46,7 @@ Status: `[x]` done · `[ ]` to do · `[~]` in progress · `[!]` blocked. Owner: 
       changes, update `docs/privacy.html` (both languages, now says eu-north-1).
 - [x] T-10 agent — (done 2026-11-19) After deploy: put LWA client ID + `ApiUrl` in `docs/config.js`, the Lambda ARN in
       `skill-package/skill.json`, commit, push (user asked for GitHub Pages), verify the setup page.
-- [ ] T-14 agent — Guide the first real test with the user's Echo Dot + PC (`team/USER_STEPS.md` Part 3);
+- [x] T-14 agent — (done 2026-12-03: suspend → "Alexa, accendi PC" → PC resumed 3 s later) Guide the first real test with the user's Echo Dot + PC (`team/USER_STEPS.md` Part 3);
       check CloudWatch logs with the user; fix what the real Alexa traffic reveals (see "Unverified").
 - [ ] T-15 agent — Prepare certification: final listing texts, screenshots/notes, run Alexa
       "Validation" tab checks, `team/USER_STEPS.md` Part 4.
@@ -60,7 +63,6 @@ Status: `[x]` done · `[ ]` to do · `[~]` in progress · `[!]` blocked. Owner: 
 - `Alexa.EndpointHealth` version `"3"` is still accepted (newer docs show 3.1).
 - AcceptGrant must use the "Alexa Skill Messaging" client credentials (not the LWA profile).
 - The Alexa console accepts the Lambda ARN also as the North America endpoint (USER_STEPS 2.1).
-- Beta testing is available for this Smart Home skill before certification (USER_STEPS 2.6).
 - AWS always-free limits (Lambda 1M req, DynamoDB 25 GB/25 RCU/WCU) still apply after the
   forced upgrade to the Paid Plan (free plan ends 2027-05-19 or when credits run out).
 

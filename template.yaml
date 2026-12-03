@@ -40,7 +40,7 @@ Globals:
   Function:
     Runtime: python3.14
     Architectures: [arm64]
-    MemorySize: 128
+    MemorySize: 256
     CodeUri: src/
     Environment:
       Variables:

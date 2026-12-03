@@ -144,3 +144,17 @@ publishes to SNS → `woa-killswitch` sets reserved concurrency 0 on `woa-skill`
 the Paid Plan; USD 100 credits absorb any cost first. No hard spending cap exists on the Paid Plan,
 so the guard makes a card charge practically, not absolutely, impossible (budget data lags hours).
 **Done:** Stockholm stack, retained table and SAM bucket deleted (2026-11-19).
+
+## D-017 — Lambda memory 256 MB
+2026-12-03 · claude
+**Decision:** `MemorySize: 256` (was 128) for all functions; applied live with
+`update-function-configuration` and in `template.yaml`.
+**Why:** A cold TurnOn took 6.5 s at 128 MB (Alexa's limit is 8 s); Lambda CPU scales with memory.
+Still far inside the always-free 400,000 GB-s/month.
+
+## D-018 — Smart Home invoke permission
+2026-12-03 · claude (fix made 2026-11-19)
+**Decision:** The skill Lambda permission uses principal `alexa-connectedhome.amazon.com` with
+`EventSourceToken = SkillId` (explicit `AWS::Lambda::Permission`), not SAM's `AlexaSkill` event.
+**Why:** SAM's event grants `alexa-appkit.amazon.com` (custom skills); the console rejected the ARN
+with "Please make sure that Alexa Smart Home is selected for the event source type".

@@ -59,7 +59,12 @@ Check the plan with `aws freetier get-account-plan-state --profile woa`.
 | Skill ID | `amzn1.ask.skill.cf0d3465-5f2e-4fb5-8b8c-c58bb27a0ab0` |
 | Locales | it-IT (primary), en-US, en-GB added |
 | Permissions | Send Alexa Events ON; Alexa (skill messaging) Client ID `amzn1.application-oa2-client.5212b8e810a94865a5a5c5d07e2edf60` |
-| Endpoint, account linking | Being set (USER_STEPS Part 2) |
+| Endpoint | Default endpoint = eu-west-1 `woa-skill` ARN (no regional checkboxes) |
+| Account linking | Auth Code Grant, LWA `https://www.amazon.com/ap/oa` + `https://api.amazon.com/auth/o2/token`, LWA client ID, scope `profile:user_id`, HTTP Basic; the 3 Alexa redirect URLs are in the LWA profile's Allowed Return URLs |
+| Distribution | Listings it-IT, en-GB, en-US filled (texts from skill.json, icons uploaded, category Smart Home); Privacy & Compliance: no purchases, no personal info, not for children, no ads, export compliance ticked; available in all countries |
+| Beta test | Active until **2027-03-03**; tester = the family Amazon account (email not stored in this public repo); accepted, skill enabled and linked 2026-12-03 |
+| Validation | Certification → Validation: zero errors (2026-12-03) |
+| Real test | 2026-12-03: two devices added by the family account ("PC" = this desktop, "Servidores"); PC suspended, "Alexa, accendi PC" → TurnOn 15:15:27, wake sent 15:15:28, PC resumed 15:15:31 (local time) |
 
 **Current deployment (2026-11-19): stack `woa` in eu-west-1** via `tools/deploy.sh`.
 - Skill Lambda ARN: `arn:aws:lambda:eu-west-1:<account>:function:woa-skill`
