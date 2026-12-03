@@ -16,6 +16,16 @@ Template (copy it to the top, below this header block):
 
 <!-- entries below -->
 
+## 2026-12-03 — claude — Certification prepared (not submitted)
+**Request:** Prepare the certification submission with the name "WOA - Wake on LAN".
+**Done:** Renamed site/privacy/terms/skill.json (pushed) and the three console listings; re-ran
+validation (0 errors); filled the Submission version message, publishing preference "Certify and
+publish now". Did NOT click "Submit for review": publishing needs the user's explicit final OK.
+**Verified:** Listing names read back in it-IT/en-GB/en-US; validation 0 errors; 39 tests pass.
+**Not done / open:** Final submit (user OK). T-18 LWA secret reset status unknown.
+**Next:** On the user's OK click "Submit for review" (Certification → Submission); then watch
+the certification email/feedback.
+
 ## 2026-12-03 — claude — Skill finished and verified end to end
 **Request:** "Finish the work; do not stop until the skill is complete, working and usable"
 (browser extension available).

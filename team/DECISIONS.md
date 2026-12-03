@@ -158,3 +158,10 @@ Still far inside the always-free 400,000 GB-s/month.
 `EventSourceToken = SkillId` (explicit `AWS::Lambda::Permission`), not SAM's `AlexaSkill` event.
 **Why:** SAM's event grants `alexa-appkit.amazon.com` (custom skills); the console rejected the ARN
 with "Please make sure that Alexa Smart Home is selected for the event source type".
+
+## D-019 — Store name "WOA - Wake on LAN"
+2026-12-03 · user
+**Decision:** The public skill name in all three listings is **WOA - Wake on LAN** (supersedes
+the name part of D-011). The project/repo keep the name "WOA: Wake On Alexa" internally;
+the website, privacy policy and terms use the store name.
+**Why:** Avoid a certification rejection for combining "Alexa" with a third-party name.

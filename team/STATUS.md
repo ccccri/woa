@@ -30,7 +30,7 @@ Status: `[x]` done · `[ ]` to do · `[~]` in progress · `[!]` blocked. Owner: 
       `woa`; LWA profile WOA; skill created, IDs in CONTEXT). 1.5: user runs `tools/deploy.sh` (T-17).
 - [x] T-11 user — (done 2026-12-03) `team/USER_STEPS.md` Part 2: skill endpoint, account linking, beta test invite for the family account (D-015).
 - [ ] T-12 user — Decide: email address for the privacy policy contact (now only GitHub issues).
-- [ ] T-13 user — Decide: keep the name "WOA: Wake On Alexa" or use a fallback (see DECISIONS D-011).
+- [x] T-13 user — (done 2026-12-03: "WOA - Wake on LAN", D-019) Decide: keep the name "WOA: Wake On Alexa" or use a fallback (see DECISIONS D-011).
 
 ### To do (agents)
 - [ ] T-20 agent [opencode-ok] — Watch cold-start latency (TurnOn cold took 6.5 s at 128 MB; memory now 256 MB,
@@ -48,7 +48,7 @@ Status: `[x]` done · `[ ]` to do · `[~]` in progress · `[!]` blocked. Owner: 
       `skill-package/skill.json`, commit, push (user asked for GitHub Pages), verify the setup page.
 - [x] T-14 agent — (done 2026-12-03: suspend → "Alexa, accendi PC" → PC resumed 3 s later) Guide the first real test with the user's Echo Dot + PC (`team/USER_STEPS.md` Part 3);
       check CloudWatch logs with the user; fix what the real Alexa traffic reveals (see "Unverified").
-- [ ] T-15 agent — Prepare certification: final listing texts, screenshots/notes, run Alexa
+- [~] T-15 agent — (prepared 2026-12-03: listings renamed, validation 0 errors, Submission page ready with version message and "Certify and publish now"; waiting for the user's final OK to click Submit) Prepare certification: final listing texts, screenshots/notes, run Alexa
       "Validation" tab checks, `team/USER_STEPS.md` Part 4.
 - [ ] T-16 agent (optional) — Second regional endpoint in `us-east-1` for en-US users, only if
       the region fallback (D-006) turns out to be insufficient.
