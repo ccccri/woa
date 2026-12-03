@@ -69,7 +69,7 @@ Check the plan with `aws freetier get-account-plan-state --profile woa`.
 **Current deployment (2026-11-19): stack `woa` in eu-west-1** via `tools/deploy.sh`.
 - Skill Lambda ARN: `arn:aws:lambda:eu-west-1:<account>:function:woa-skill`
 - API: `https://lbi3axdp6zsagsn7ecg4q2qsk40dyglx.lambda-url.eu-west-1.on.aws`
-- Cost guard: budget `woa-cost-guard` (1 USD, credits excluded), SNS `woa-cost-alerts`, `woa-killswitch`.
+- Cost guard: budget `woa-cost-guard-v2` (1 USD, credits excluded), SNS `woa-cost-alerts`, `woa-killswitch`.
 - AWS account after T-19: Paid Plan, advanced features ON (org admin; management account is a
   separate "WOA Management Account"; spend limit gone; 3 early cost controls were enabled before
   activation). SCP `AdvancedModeRegionRestrictionSecurityControlPolicy`, statement `RegionFloor`:

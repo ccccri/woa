@@ -177,7 +177,8 @@ Resources:
     Type: AWS::Budgets::Budget
     Properties:
       Budget:
-        BudgetName: !Sub "${AWS::StackName}-cost-guard"
+        # Name changes force a new budget; bump the suffix when notifications change.
+        BudgetName: !Sub "${AWS::StackName}-cost-guard-v2"
         BudgetType: COST
         TimeUnit: MONTHLY
         BudgetLimit: {Amount: 1, Unit: USD}
