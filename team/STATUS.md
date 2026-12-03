@@ -1,14 +1,14 @@
 # Project status
 
 **Last updated:** 2026-12-03 by claude
-**Phase:** 2 — WORKING end to end (beta test on the family account); next: public certification
+**Phase:** 3 — SUBMITTED for certification on 2026-12-03 ("Certify and publish now"); works via beta meanwhile
 
 ## Next step
 
 WOA works for real (2026-12-03): "Alexa, accendi PC" woke the suspended PC in 3 s. The skill is
 available to the family Amazon account through the **beta test (until 2027-03-03)**. To make it
-public for everyone: usage limits and owner reservation are deployed (D-020); the submission page is
-ready; waiting for the user's final OK to click "Submit for review" (T-15). T-18 still optional.
+public for everyone: SUBMITTED for certification on 2026-12-03 with publish-on-approval. Next: wait for
+Amazon's email (to the developer account); if it reports issues, fix and resubmit (T-21).
 
 ## Tasks
 
@@ -33,6 +33,7 @@ Status: `[x]` done · `[ ]` to do · `[~]` in progress · `[!]` blocked. Owner: 
 - [x] T-13 user — (done 2026-12-03: "WOA - Wake on LAN", D-019) Decide: keep the name "WOA: Wake On Alexa" or use a fallback (see DECISIONS D-011).
 
 ### To do (agents)
+- [ ] T-21 agent + user — Handle certification feedback (email to the Amazon Developer account); fix, re-validate, resubmit.
 - [ ] T-20 agent [opencode-ok] — Watch cold-start latency (TurnOn cold took 6.5 s at 128 MB; memory now 256 MB,
       D-017). If a cold TurnOn still exceeds ~4 s, move the boto3 Lambda client creation out of the
       request path or return a synchronous Response.
@@ -48,7 +49,7 @@ Status: `[x]` done · `[ ]` to do · `[~]` in progress · `[!]` blocked. Owner: 
       `skill-package/skill.json`, commit, push (user asked for GitHub Pages), verify the setup page.
 - [x] T-14 agent — (done 2026-12-03: suspend → "Alexa, accendi PC" → PC resumed 3 s later) Guide the first real test with the user's Echo Dot + PC (`team/USER_STEPS.md` Part 3);
       check CloudWatch logs with the user; fix what the real Alexa traffic reveals (see "Unverified").
-- [~] T-15 agent — (prepared 2026-12-03: listings renamed, validation 0 errors, Submission page ready with version message and "Certify and publish now"; waiting for the user's final OK to click Submit) Prepare certification: final listing texts, screenshots/notes, run Alexa
+- [x] T-15 agent — (SUBMITTED 2026-12-03 on the user's OK; prepared: listings renamed, validation 0 errors, Submission page ready with version message and "Certify and publish now"; waiting for the user's final OK to click Submit) Prepare certification: final listing texts, screenshots/notes, run Alexa
       "Validation" tab checks, `team/USER_STEPS.md` Part 4.
 - [ ] T-16 agent (optional) — Second regional endpoint in `us-east-1` for en-US users, only if
       the region fallback (D-006) turns out to be insufficient.

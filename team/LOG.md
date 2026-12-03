@@ -16,6 +16,15 @@ Template (copy it to the top, below this header block):
 
 <!-- entries below -->
 
+## 2026-12-03 — claude — Submitted for certification
+**Request:** "invia" — submit the skill.
+**Done:** The user confirmed the cost-stop SNS email (now confirmed). Submission page: version message,
+"Certify and publish now", clicked "Submit for review". Console: "WOA - Wake on LAN has been
+submitted!". Closed leftover AWS sign-in tabs.
+**Verified:** Console redirect `?skillsubmitted=<skill id>` and confirmation text.
+**Not done / open:** Certification result pending (days). T-18 optional; T-20 latency watch.
+**Next:** Wait for Amazon's certification email; handle feedback (T-21).
+
 ## 2026-12-03 — claude — Usage limits deployed after two failed deploys
 **Request:** Before going public: keep a reserved margin (~100 wakes/month) for the owner while
 other users count against the same free tier.
