@@ -16,6 +16,23 @@ Template (copy it to the top, below this header block):
 
 <!-- entries below -->
 
+## 2026-12-03 — claude — Usage limits deployed after two failed deploys
+**Request:** Before going public: keep a reserved margin (~100 wakes/month) for the owner while
+other users count against the same free tier.
+**Done:** `limits.py` (owner exempt; 500 users, 300 wakes/user/month, 100000 wakes/month), two-stage
+kill switch (0.5 USD owner-only, 5 USD full stop), setup page "WOA is full" message, privacy text,
+DynamoDB `CONFIG/SETTINGS` written with the family account as owner (id only in DynamoDB) and
+`STATS/USERS`=2. Deploy problems and fixes: (1) SNS policy needs one statement per topic;
+(2) `deploy.sh` had deleted old code packages so CloudFormation rollbacks failed
+(UPDATE_ROLLBACK_FAILED): recovered with continue-update-rollback and by re-uploading the missing
+key rebuilt from git (`b87e4da`); artifacts are now kept; (3) a budget replacement needs a new
+name → `woa-cost-guard-v2`. Final deploy UPDATE_COMPLETE.
+**Verified:** 50 tests (with moto); cfn-lint; functions 256 MB; budget notifications 1%/0.5/5/forecast;
+Discover 200; API 401 without token.
+**Not done / open:** User must confirm the cost-stop SNS email. The cost-alerts topic has no email
+subscription any more (budget still emails directly at 1 cent). Certification not submitted yet.
+**Next:** User's final OK → Certification → Submission → "Submit for review".
+
 ## 2026-12-03 — claude — Certification prepared (not submitted)
 **Request:** Prepare the certification submission with the name "WOA - Wake on LAN".
 **Done:** Renamed site/privacy/terms/skill.json (pushed) and the three console listings; re-ran

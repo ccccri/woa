@@ -7,8 +7,8 @@
 
 WOA works for real (2026-12-03): "Alexa, accendi PC" woke the suspended PC in 3 s. The skill is
 available to the family Amazon account through the **beta test (until 2027-03-03)**. To make it
-public for everyone, the **user decides** whether to submit for certification (T-15). Before that:
-T-18 (reset the LWA client secret) and T-13 (name).
+public for everyone: usage limits and owner reservation are deployed (D-020); the submission page is
+ready; waiting for the user's final OK to click "Submit for review" (T-15). T-18 still optional.
 
 ## Tasks
 

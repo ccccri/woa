@@ -64,6 +64,7 @@ Check the plan with `aws freetier get-account-plan-state --profile woa`.
 | Distribution | Listings it-IT, en-GB, en-US filled (texts from skill.json, icons uploaded, category Smart Home); Privacy & Compliance: no purchases, no personal info, not for children, no ads, export compliance ticked; available in all countries |
 | Beta test | Active until **2027-03-03**; tester = the family Amazon account (email not stored in this public repo); accepted, skill enabled and linked 2026-12-03 |
 | Validation | Certification → Validation: zero errors (2026-12-03) |
+| Other users | "Servidores" (added 2026-11-26) belongs to an unknown external Amazon account, not linked to Alexa; treated as a normal user (owner confirmed it is not theirs) |
 | Real test | 2026-12-03: two devices added by the family account ("PC" = this desktop, "Servidores"); PC suspended, "Alexa, accendi PC" → TurnOn 15:15:27, wake sent 15:15:28, PC resumed 15:15:31 (local time) |
 
 **Current deployment (2026-11-19): stack `woa` in eu-west-1** via `tools/deploy.sh`.
