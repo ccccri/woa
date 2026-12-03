@@ -157,10 +157,19 @@ Resources:
       PolicyDocument:
         Version: "2012-10-17"
         Statement:
-          - Effect: Allow
+          # SNS requires one statement per topic.
+          - Sid: BudgetsPublishAlert
+            Effect: Allow
             Principal: {Service: budgets.amazonaws.com}
             Action: SNS:Publish
-            Resource: [!Ref CostAlertTopic, !Ref CostStopTopic]
+            Resource: !Ref CostAlertTopic
+            Condition:
+              StringEquals: {"aws:SourceAccount": !Ref AWS::AccountId}
+          - Sid: BudgetsPublishStop
+            Effect: Allow
+            Principal: {Service: budgets.amazonaws.com}
+            Action: SNS:Publish
+            Resource: !Ref CostStopTopic
             Condition:
               StringEquals: {"aws:SourceAccount": !Ref AWS::AccountId}
 

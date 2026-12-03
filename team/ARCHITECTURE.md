@@ -145,7 +145,7 @@ defaults 500 / 300 / 100000; cached 60 s per Lambda instance):
 
 Re-enable after a kill-switch event, after checking the bill:
 `aws lambda delete-function-concurrency --function-name woa-skill` (and `woa-web`), then set
-`mode` back to `normal` in `CONFIG/SETTINGS`. `tools/deploy.sh` deletes SAM build artifacts.
+`mode` back to `normal` in `CONFIG/SETTINGS`. `tools/deploy.sh` keeps SAM build artifacts (needed for rollbacks).
 
 ## 7. Security notes
 

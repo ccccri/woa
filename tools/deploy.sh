@@ -68,29 +68,9 @@ sam deploy \
     "AlexaClientSecret=$ALEXA_CLIENT_SECRET" \
     "AlertEmail=$ALERT_EMAIL"
 
-# Remove the uploaded build artifacts (all versions): nothing stays stored in S3.
-BUCKET="$(aws cloudformation describe-stacks --profile "$PROFILE" --region "$REGION" \
-  --stack-name aws-sam-cli-managed-default \
-  --query "Stacks[0].Outputs[?OutputKey=='SourceBucket'].OutputValue" --output text 2>/dev/null || true)"
-if [ -n "$BUCKET" ] && [ "$BUCKET" != "None" ]; then
-  echo "Cleaning build artifacts from s3://$BUCKET ..."
-  python3 - "$PROFILE" "$REGION" "$BUCKET" <<'PY'
-import json, subprocess, sys
-profile, region, bucket = sys.argv[1:4]
-def aws(*args):
-    out = subprocess.run(["aws", *args, "--profile", profile, "--region", region, "--output", "json"],
-                         check=True, capture_output=True, text=True).stdout
-    return json.loads(out) if out.strip() else {}
-while True:
-    page = aws("s3api", "list-object-versions", "--bucket", bucket, "--max-items", "500")
-    objs = [{"Key": o["Key"], "VersionId": o["VersionId"]}
-            for o in page.get("Versions", []) + page.get("DeleteMarkers", [])]
-    if not objs:
-        break
-    aws("s3api", "delete-objects", "--bucket", bucket, "--delete", json.dumps({"Objects": objs, "Quiet": True}))
-print("Build artifacts removed.")
-PY
-fi
+# Build artifacts stay in the SAM bucket on purpose: CloudFormation needs the previous code
+# package to roll back a failed update (deleting them broke a rollback on 2026-12-03).
+# They are a few KB each, a negligible cost.
 
 echo
 echo "Cost guard: confirm the 'AWS Notification - Subscription Confirmation' email sent to $ALERT_EMAIL."

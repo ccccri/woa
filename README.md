@@ -74,7 +74,7 @@ DynamoDB with provisioned capacity (5 RCU/5 WCU of the free 25/25), Lambda Funct
 API Gateway, CloudWatch logs kept 14 days. Login with Amazon and GitHub Pages are free.
 The stack also contains a **cost guard**: an AWS Budget emails you at the first cent of usage and,
 at 0.50 USD, a kill-switch function stops the WOA functions (see `team/ARCHITECTURE.md` §6b).
-`tools/deploy.sh` removes the SAM upload artifacts after each deploy.
+
 
 ## Run the tests
 

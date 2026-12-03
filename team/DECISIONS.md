@@ -139,7 +139,8 @@ us-west-2 and eu-west-1. Alexa Smart Home needs Lambda in one of those.
 The user does not want to spend any money, so the stack includes a **cost guard**: an AWS Budget
 (credits excluded) emails at the first cent and at forecast > 1 USD, and at `StopAtUsd` (0.5 USD)
 publishes to SNS → `woa-killswitch` sets reserved concurrency 0 on `woa-skill` and `woa-web`.
-`tools/deploy.sh` also deletes the SAM build artifacts (all versions) after each deploy.
+`tools/deploy.sh` also deleted the SAM build artifacts after each deploy (stopped 2026-12-03: it
+broke a CloudFormation rollback, see LOG; artifacts are now kept).
 **Why:** The free plan would end on 2027-05-19 anyway; always-free Lambda/DynamoDB limits stay on
 the Paid Plan; USD 100 credits absorb any cost first. No hard spending cap exists on the Paid Plan,
 so the guard makes a card charge practically, not absolutely, impossible (budget data lags hours).
