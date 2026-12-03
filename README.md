@@ -1,5 +1,7 @@
 # WOA: Wake On Alexa
 
+> Listed in the Alexa skill store as **WOA - Wake on LAN** (D-019).
+
 **"Alexa, turn on the computer"** — wake your computer with Wake on LAN from any Echo, or from
 the Alexa app when you are away from home. Free and open source (MIT), forever.
 
