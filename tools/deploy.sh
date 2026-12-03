@@ -24,6 +24,19 @@ if ! aws sts get-caller-identity --profile "$PROFILE" >/dev/null 2>&1; then
   aws login --profile "$PROFILE" --region "$REGION"
 fi
 
+# On updates, reuse the values already stored in the deployed stack (nothing to re-type).
+if [ -z "${ALEXA_CLIENT_SECRET:-}" ]; then
+  ALEXA_CLIENT_SECRET="$(aws lambda get-function-configuration --profile "$PROFILE" --region "$REGION" \
+    --function-name "$STACK-skill" --query "Environment.Variables.ALEXA_CLIENT_SECRET" --output text 2>/dev/null || true)"
+  [ "$ALEXA_CLIENT_SECRET" = "None" ] && ALEXA_CLIENT_SECRET=""
+  [ -n "$ALEXA_CLIENT_SECRET" ] && echo "Reusing the Alexa client secret of the deployed stack."
+fi
+if [ -z "${ALERT_EMAIL:-}" ]; then
+  ALERT_EMAIL="$(aws cloudformation describe-stacks --profile "$PROFILE" --region "$REGION" --stack-name "$STACK" \
+    --query "Stacks[0].Parameters[?ParameterKey=='AlertEmail'].ParameterValue" --output text 2>/dev/null || true)"
+  [ "$ALERT_EMAIL" = "None" ] && ALERT_EMAIL=""
+fi
+
 if [ -z "${ALEXA_CLIENT_SECRET:-}" ]; then
   echo
   echo "Paste the Alexa Skill Messaging CLIENT SECRET"

@@ -84,11 +84,16 @@ Resources:
             - Effect: Allow
               Action: lambda:InvokeFunction
               Resource: !Sub "arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:${AWS::StackName}-skill"
-      Events:
-        Alexa:
-          Type: AlexaSkill
-          Properties:
-            SkillId: !Ref SkillId
+
+  # Smart Home skills invoke Lambda as "alexa-connectedhome.amazon.com" (not alexa-appkit,
+  # which SAM's AlexaSkill event uses). Restricted to our skill ID.
+  SkillInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !GetAtt SkillFunction.Arn
+      Principal: alexa-connectedhome.amazon.com
+      EventSourceToken: !Ref SkillId
 
   SkillFunctionLogs:
     Type: AWS::Logs::LogGroup
