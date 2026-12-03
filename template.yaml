@@ -34,7 +34,11 @@ Parameters:
   StopAtUsd:
     Type: Number
     Default: 0.5
-    Description: Monthly cost (USD, before credits) at which the kill switch stops the WOA functions.
+    Description: Monthly cost (USD, before credits) at which WOA switches to owner-only mode.
+  StopAllUsd:
+    Type: Number
+    Default: 5
+    Description: Monthly cost (USD, before credits) at which every WOA function is stopped.
 
 Globals:
   Function:
@@ -139,17 +143,24 @@ Resources:
       Subscription:
         - {Protocol: email, Endpoint: !Ref AlertEmail}
 
+  CostStopTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub "${AWS::StackName}-cost-stop"
+      Subscription:
+        - {Protocol: email, Endpoint: !Ref AlertEmail}
+
   CostAlertTopicPolicy:
     Type: AWS::SNS::TopicPolicy
     Properties:
-      Topics: [!Ref CostAlertTopic]
+      Topics: [!Ref CostAlertTopic, !Ref CostStopTopic]
       PolicyDocument:
         Version: "2012-10-17"
         Statement:
           - Effect: Allow
             Principal: {Service: budgets.amazonaws.com}
             Action: SNS:Publish
-            Resource: !Ref CostAlertTopic
+            Resource: [!Ref CostAlertTopic, !Ref CostStopTopic]
             Condition:
               StringEquals: {"aws:SourceAccount": !Ref AWS::AccountId}
 
@@ -180,6 +191,13 @@ Resources:
           Subscribers:
             - {SubscriptionType: SNS, Address: !Ref CostAlertTopic}
         - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: !Ref StopAllUsd
+            ThresholdType: ABSOLUTE_VALUE
+          Subscribers:
+            - {SubscriptionType: SNS, Address: !Ref CostStopTopic}
+        - Notification:
             NotificationType: FORECASTED
             ComparisonOperator: GREATER_THAN
             Threshold: 100
@@ -191,13 +209,16 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: !Sub "${AWS::StackName}-killswitch"
-      Description: Stops the WOA functions when the cost budget is exceeded
+      Description: Owner-only mode, then full stop, when the cost budget is exceeded
       Handler: woa.killswitch.lambda_handler
       Timeout: 30
       Environment:
         Variables:
-          TARGET_FUNCTIONS: !Sub "${AWS::StackName}-skill,${AWS::StackName}-web"
+          SKILL_FUNCTION: !Sub "${AWS::StackName}-skill"
+          WEB_FUNCTION: !Sub "${AWS::StackName}-web"
+          STOP_TOPIC_ARN: !Ref CostStopTopic
       Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref Table}
         - Statement:
             - Effect: Allow
               Action: lambda:PutFunctionConcurrency
@@ -209,6 +230,10 @@ Resources:
           Type: SNS
           Properties:
             Topic: !Ref CostAlertTopic
+        CostStop:
+          Type: SNS
+          Properties:
+            Topic: !Ref CostStopTopic
 
   KillSwitchFunctionLogs:
     Type: AWS::Logs::LogGroup

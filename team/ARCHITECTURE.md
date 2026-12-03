@@ -98,6 +98,9 @@ Invalid token → empty endpoint list (logged).
 | --- | --- | --- |
 | `USER#<user_id>` | `DEVICE#<endpoint_id>` | `name`, `mac`, `created_at` |
 | `USER#<user_id>` | `GRANT` | `access_token`, `refresh_token`, `expires_at`, `region` |
+| `USER#<user_id>` | `WAKES#YYYY-MM` | `n`, `ttl` (monthly wake counter) |
+| `STATS` | `USERS` / `WAKES#YYYY-MM` | `n` (registered users / global monthly wakes) |
+| `CONFIG` | `SETTINGS` | owners, mode, limits (D-020) |
 | `TOKEN#<sha256(token)>` | `USER` | `user_id`, `expires_at`, `ttl` (expires_at + 1 h) |
 
 The table has `DeletionPolicy: Retain` so deleting the stack keeps user data.
@@ -120,15 +123,29 @@ Front end: `docs/config.js` holds `lwaClientId` and `apiUrl` (both public). Whil
 
 Stack outputs: `SkillFunctionArn` (skill endpoint), `ApiUrl` (setup page API).
 
-## 6b. Cost guard (D-016)
+## 6b. Cost guard and usage limits (D-016, D-020)
 
 `CostBudget` (monthly COST budget, credits and refunds excluded, limit 1 USD):
-- ACTUAL > 1% (= 0.01 USD) → email to `AlertEmail`.
-- ACTUAL > `StopAtUsd` (default 0.5) → SNS `woa-cost-alerts` → `woa-killswitch`
-  (`src/woa/killswitch.py`) sets reserved concurrency 0 on `woa-skill` and `woa-web`.
-- FORECASTED > 100% → email.
-Re-enable after checking the bill: `aws lambda delete-function-concurrency --function-name woa-skill`
-(and `woa-web`). `tools/deploy.sh` deletes SAM build artifacts after deploy.
+- ACTUAL > 1% (= 0.01 USD) → email to `AlertEmail`; FORECASTED > 100% → email.
+- ACTUAL > `StopAtUsd` (0.5) → SNS `woa-cost-alerts` → `woa-killswitch` **limit stage**: sets
+  `CONFIG/SETTINGS.mode = owner_only` and stops `woa-web` (reserved concurrency 0). Owners keep
+  waking computers; other users get `RATE_LIMIT_EXCEEDED`.
+- ACTUAL > `StopAllUsd` (5) → SNS `woa-cost-stop` → **stop stage**: `woa-skill` and `woa-web`
+  reserved concurrency 0 (everything stops; the USD 140 credits cover the lag).
+
+Usage limits (`src/woa/limits.py`), settings in DynamoDB item `pk=CONFIG, sk=SETTINGS`
+(`owners` list of LWA user_ids, `mode`, `max_users`, `user_month_wakes`, `global_month_wakes`;
+defaults 500 / 300 / 100000; cached 60 s per Lambda instance):
+- Owners are never limited (the maintainer's family account; id stored only in DynamoDB).
+- TurnOn by a non-owner increments `STATS/WAKES#YYYY-MM` and `USER#<id>/WAKES#YYYY-MM`
+  (TTL ~70 days); over the limit → `ErrorResponse RATE_LIMIT_EXCEEDED`.
+- A user's first computer increments `STATS/USERS`; when `USERS >= max_users` new non-owner users
+  get HTTP 403 `{"code": "full"}` ("WOA is full" on the setup page). Removing the last computer
+  or deleting the account decrements it.
+
+Re-enable after a kill-switch event, after checking the bill:
+`aws lambda delete-function-concurrency --function-name woa-skill` (and `woa-web`), then set
+`mode` back to `normal` in `CONFIG/SETTINGS`. `tools/deploy.sh` deletes SAM build artifacts.
 
 ## 7. Security notes
 

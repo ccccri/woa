@@ -7,6 +7,7 @@ import os
 import time
 
 from .gateway import Gateway
+from .limits import Limits
 from .lwa import GrantClient, UserResolver
 from .net import UrllibHttp
 
@@ -23,6 +24,7 @@ class Services:
         self.users = UserResolver(store, http, lwa_client_id, now)
         self.grants = GrantClient(http, alexa_client_id, alexa_client_secret, now)
         self.gateway = Gateway(store, http, self.grants, region_order, now, sleep)
+        self.limits = Limits(store, now)
         # invoke_async(payload) -> bool: runs the skill Lambda again in the background.
         self.invoke_async = invoke_async
 

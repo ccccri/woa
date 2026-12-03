@@ -50,6 +50,18 @@ class DynamoStoreTest(unittest.TestCase):
         self.assertIsNone(s.get_grant("u1"))
         self.assertEqual(len(s.list_devices("u2")), 1)
 
+    def test_config_and_counters(self):
+        s = self.store
+        self.assertEqual(s.get_config(), {})
+        self.assertEqual(s.add_counter("STATS", "WAKES#2026-12"), 1)
+        self.assertEqual(s.add_counter("STATS", "WAKES#2026-12"), 2)
+        self.assertEqual(s.add_counter("STATS", "USERS", amount=1, expires=False), 1)
+        self.assertEqual(s.add_counter("STATS", "USERS", amount=-1, expires=False), 0)
+        self.assertEqual(s.get_counter("STATS", "WAKES#2026-12"), 2)
+        self.assertEqual(s.get_counter("STATS", "nothing"), 0)
+        s.set_mode("owner_only")
+        self.assertEqual(s.get_config(), {"mode": "owner_only"})
+
 
 if __name__ == "__main__":
     unittest.main()

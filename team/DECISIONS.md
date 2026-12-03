@@ -165,3 +165,13 @@ with "Please make sure that Alexa Smart Home is selected for the event source ty
 the name part of D-011). The project/repo keep the name "WOA: Wake On Alexa" internally;
 the website, privacy policy and terms use the store name.
 **Why:** Avoid a certification rejection for combining "Alexa" with a third-party name.
+
+## D-020 — Owner reservation and usage limits for the public skill
+2026-12-03 · user (requirement) + claude (design)
+**Decision:** Before going public: the owner (family account) is never limited and keeps working
+when costs rise; the first cost threshold (0.5 USD) switches WOA to owner-only mode instead of
+stopping it, a second threshold (5 USD) stops everything. Non-owners: max 500 users, 300 wakes
+per user per month, 100000 wakes per month in total (about a third of the always-free Lambda
+allowance). Settings in DynamoDB `CONFIG/SETTINGS`; owner id never in the repo.
+**Why:** The user asked for a guaranteed margin of about 100 wakes per month for their own
+account, while everybody else's usage counts against the same AWS free tier.

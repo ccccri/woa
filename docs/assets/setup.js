@@ -64,6 +64,7 @@
     let data = {};
     try { data = await resp.json(); } catch (_) { /* empty body */ }
     if (resp.status === 401) { signOut(); throw new Error(t("sessionExpired")); }
+    if (data.code === "full") throw new Error(t("full"));
     if (!resp.ok) throw new Error(data.error || t("genericError"));
     return data;
   }

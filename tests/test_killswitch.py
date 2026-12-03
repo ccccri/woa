@@ -5,6 +5,14 @@ from unittest import mock
 import fakes  # noqa: F401 - sets sys.path
 
 from woa import killswitch
+from woa.store import MemoryStore
+
+ENV = {"SKILL_FUNCTION": "woa-skill", "WEB_FUNCTION": "woa-web",
+       "STOP_TOPIC_ARN": "arn:aws:sns:eu-west-1:1:woa-cost-stop"}
+
+
+def sns(topic):
+    return {"Records": [{"Sns": {"TopicArn": topic, "Message": "budget"}}]}
 
 
 class FakeLambda:
@@ -16,21 +24,22 @@ class FakeLambda:
 
 
 class KillSwitchTest(unittest.TestCase):
-    def test_stops_all_target_functions(self):
-        client = FakeLambda()
-        with mock.patch.dict(os.environ, {"TARGET_FUNCTIONS": "woa-skill, woa-web"}):
-            result = killswitch.lambda_handler({"Records": []}, None, client=client)
-        self.assertEqual(result, {"stopped": ["woa-skill", "woa-web"]})
-        self.assertEqual(client.calls, [
-            {"FunctionName": "woa-skill", "ReservedConcurrentExecutions": 0},
-            {"FunctionName": "woa-web", "ReservedConcurrentExecutions": 0},
-        ])
+    def test_limit_stage_keeps_skill_for_owner(self):
+        client, store = FakeLambda(), MemoryStore()
+        with mock.patch.dict(os.environ, ENV):
+            result = killswitch.lambda_handler(sns("arn:aws:sns:eu-west-1:1:woa-cost-alerts"),
+                                               None, client=client, store=store)
+        self.assertEqual(result, {"stage": "limit", "stopped": ["woa-web"]})
+        self.assertEqual(store.get_config()["mode"], "owner_only")
+        self.assertEqual(client.calls, [{"FunctionName": "woa-web", "ReservedConcurrentExecutions": 0}])
 
-    def test_no_targets_does_nothing(self):
-        client = FakeLambda()
-        with mock.patch.dict(os.environ, {"TARGET_FUNCTIONS": ""}):
-            self.assertEqual(killswitch.lambda_handler({}, None, client=client), {"stopped": []})
-        self.assertEqual(client.calls, [])
+    def test_stop_stage_stops_everything(self):
+        client, store = FakeLambda(), MemoryStore()
+        with mock.patch.dict(os.environ, ENV):
+            result = killswitch.lambda_handler(sns(ENV["STOP_TOPIC_ARN"]), None,
+                                               client=client, store=store)
+        self.assertEqual(result["stage"], "stop")
+        self.assertEqual([c["FunctionName"] for c in client.calls], ["woa-skill", "woa-web"])
 
 
 if __name__ == "__main__":

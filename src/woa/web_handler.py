@@ -34,8 +34,11 @@ def _reply(status, body):
             "body": json.dumps(body)}
 
 
-def _error(status, message):
-    return _reply(status, {"error": message})
+def _error(status, message, code=None):
+    body = {"error": message}
+    if code:
+        body["code"] = code
+    return _reply(status, body)
 
 
 def _body(event):
@@ -104,6 +107,8 @@ def add_device(svc, user_id, data):
     name = normalize_name(data.get("name"))
     mac = normalize_mac(data.get("mac"))
     devices = svc.store.list_devices(user_id)
+    if not devices and not svc.limits.allow_new_user(user_id):
+        return _error(403, "WOA is full: no new users can join right now", code="full")
     if len(devices) >= MAX_DEVICES:
         return _error(409, f"You can add at most {MAX_DEVICES} computers")
     for d in devices:
@@ -114,6 +119,8 @@ def add_device(svc, user_id, data):
     device = {"id": "woa-" + secrets.token_hex(8), "name": name, "mac": mac,
               "created_at": int(svc.now())}
     svc.store.put_device(user_id, device)
+    if not devices:
+        svc.limits.user_added()
     synced = _sync(svc, user_id, lambda token: alexa.add_or_update_report(token, [device]))
     return _reply(201, {"device": _public(device), "synced": synced})
 
@@ -121,6 +128,8 @@ def add_device(svc, user_id, data):
 def delete_device(svc, user_id, device_id):
     if not svc.store.delete_device(user_id, device_id):
         return _error(404, "Computer not found")
+    if not svc.store.list_devices(user_id):
+        svc.limits.user_removed()
     synced = _sync(svc, user_id, lambda token: alexa.delete_report(token, [device_id]))
     return _reply(200, {"deleted": True, "synced": synced})
 
@@ -129,5 +138,6 @@ def delete_account(svc, user_id):
     ids = [d["id"] for d in svc.store.list_devices(user_id)]
     if ids:
         _sync(svc, user_id, lambda token: alexa.delete_report(token, ids))
+        svc.limits.user_removed()
     svc.store.delete_user(user_id)
     return _reply(200, {"deleted": True})

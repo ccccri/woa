@@ -90,6 +90,49 @@ class DynamoStore:
         })
 
 
+    # Config and counters (D-020) -------------------------------------------
+    def get_config(self):
+        item = self.table.get_item(Key={"pk": "CONFIG", "sk": "SETTINGS"}).get("Item") or {}
+        cfg = {}
+        if "owners" in item:
+            cfg["owners"] = list(item["owners"])
+        for key in ("mode",):
+            if key in item:
+                cfg[key] = item[key]
+        for key in ("max_users", "user_month_wakes", "global_month_wakes"):
+            if key in item:
+                cfg[key] = int(item[key])
+        return cfg
+
+    def set_mode(self, mode):
+        self.table.update_item(Key={"pk": "CONFIG", "sk": "SETTINGS"},
+                               UpdateExpression="SET #m = :m",
+                               ExpressionAttributeNames={"#m": "mode"},
+                               ExpressionAttributeValues={":m": mode})
+
+    def add_counter(self, pk, sk, amount=1, expires=True):
+        """Atomically add to a counter and return the new value.
+
+        Monthly counters expire about 70 days after creation (TTL).
+        """
+        names = {"#n": "n"}
+        values = {":a": amount}
+        expr = "ADD #n :a"
+        if expires:
+            names["#t"] = "ttl"
+            values[":t"] = int(time.time()) + 70 * 86400
+            expr += " SET #t = if_not_exists(#t, :t)"
+        resp = self.table.update_item(Key={"pk": pk, "sk": sk}, UpdateExpression=expr,
+                                      ExpressionAttributeNames=names,
+                                      ExpressionAttributeValues=values,
+                                      ReturnValues="UPDATED_NEW")
+        return int(resp["Attributes"]["n"])
+
+    def get_counter(self, pk, sk):
+        item = self.table.get_item(Key={"pk": pk, "sk": sk}).get("Item")
+        return int(item["n"]) if item else 0
+
+
 class MemoryStore:
     """In-memory store with the same API, for tests and local experiments."""
 
@@ -97,6 +140,8 @@ class MemoryStore:
         self.devices = {}  # user_id -> {device_id: device}
         self.grants = {}
         self.tokens = {}
+        self.config = {}
+        self.counters = {}
 
     def list_devices(self, user_id):
         return sorted((dict(d) for d in self.devices.get(user_id, {}).values()),
@@ -123,6 +168,8 @@ class MemoryStore:
     def delete_user(self, user_id):
         self.devices.pop(user_id, None)
         self.grants.pop(user_id, None)
+        for key in [k for k in self.counters if k[0] == f"USER#{user_id}"]:
+            del self.counters[key]
 
     def get_token_user(self, key):
         t = self.tokens.get(key)
@@ -130,3 +177,16 @@ class MemoryStore:
 
     def put_token_user(self, key, user_id, expires_at):
         self.tokens[key] = {"user_id": user_id, "expires_at": int(expires_at)}
+
+    def get_config(self):
+        return dict(self.config)
+
+    def set_mode(self, mode):
+        self.config["mode"] = mode
+
+    def add_counter(self, pk, sk, amount=1, expires=True):
+        self.counters[(pk, sk)] = self.counters.get((pk, sk), 0) + amount
+        return self.counters[(pk, sk)]
+
+    def get_counter(self, pk, sk):
+        return self.counters.get((pk, sk), 0)

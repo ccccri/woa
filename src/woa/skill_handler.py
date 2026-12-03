@@ -110,6 +110,13 @@ def turn_on(svc, directive):
             device["id"], correlation_token, "INTERNAL_ERROR",
             "Missing Alexa events permission. Disable and enable the skill again.")
 
+    allowed, reason = svc.limits.allow_wake(user_id)
+    if not allowed:
+        log.info("wake refused: %s", reason)
+        return alexa.error_response(
+            device["id"], correlation_token, "RATE_LIMIT_EXCEEDED",
+            "WOA usage limit reached for this month. Please try again later.")
+
     task = {"task": WAKE_TASK, "user_id": user_id, "endpoint_id": device["id"],
             "correlation_token": correlation_token}
     try:
