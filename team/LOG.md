@@ -16,6 +16,16 @@ Template (copy it to the top, below this header block):
 
 <!-- entries below -->
 
+## 2026-12-18 — claude — Status report: skill is live, usage and cost review
+**Request:** Report on consumption, AWS credits, usage and possible bugs.
+**Done:** Re-installed the AWS CLI (it had been removed from ~/.local/bin; official installer, signature verified)
+and logged in with `aws login` (the login link must be opened in Helium; see team/CONTEXT.md). Read-only review of
+Budgets, CloudWatch (Lambda/DynamoDB), logs and DynamoDB (aggregated), billing credits and the Alexa console. Findings in
+STATUS "Next step". No code or infrastructure changed.
+**Verified:** 50 tests pass; site and API respond; 0 Lambda errors in 30 days; budget actual 0.00 USD; stack UPDATE_COMPLETE.
+**Not done / open:** T-22 (cold starts), T-23 (onboarding), T-24 (cap and DynamoDB capacity), T-12 (privacy contact), T-18.
+**Next:** Owner decides which of T-22..T-24 and T-12 to do.
+
 ## 2026-12-03 — claude — Submitted for certification
 **Request:** "invia" — submit the skill.
 **Done:** The user confirmed the cost-stop SNS email (now confirmed). Submission page: version message,

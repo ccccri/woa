@@ -1,14 +1,20 @@
 # Project status
 
-**Last updated:** 2026-12-03 by claude
-**Phase:** 3 — SUBMITTED for certification on 2026-12-03 ("Certify and publish now"); works via beta meanwhile
+**Last updated:** 2026-12-18 by claude
+**Phase:** 4 — LIVE in the Alexa skill store since 2026-12-07 ("WOA - Wake on LAN"); real users; monitoring
 
 ## Next step
 
-WOA works for real (2026-12-03): "Alexa, accendi PC" woke the suspended PC in 3 s. The skill is
-available to the family Amazon account through the **beta test (until 2027-03-03)**. To make it
-public for everyone: SUBMITTED for certification on 2026-12-03 with publish-on-approval. Next: wait for
-Amazon's email (to the developer account); if it reports issues, fix and resubmit (T-21).
+The skill passed certification and has been **Live** since 2026-12-07 (console status "Live"; separate "In Dev"
+copy still exists). Usage report 2026-12-18 (AWS profile `woa`, CloudWatch, DynamoDB, Budgets):
+- Cost: 0.00 USD actual in December (budget `woa-cost-guard-v2`, credits excluded); credits 160 USD unused,
+  expire 2027-11-19 (billing is in the management account's Billing console).
+- Users: 219 linked the skill, 88 added >= 1 computer (97 computers), 247 wakes in 15 days, 0 failed sends;
+  cap 88/500 users (about +8/day, cap reached around early February at this rate), 244/100000 global wakes.
+- Lambda: 1361 skill + 1045 web calls in 30 days, 0 errors, 0 throttles; account concurrency limit 400.
+Open work (see T-22..T-25): cold starts (43% of requests, ~3.3 s; one Discover took 8.6 s, over Alexa's 8 s limit),
+privacy contact email for real third-party data (T-12), setup funnel (71% of linked users added no computer),
+decide whether to raise the 500-user cap before it is reached.
 
 ## Tasks
 
@@ -29,10 +35,13 @@ Status: `[x]` done · `[ ]` to do · `[~]` in progress · `[!]` blocked. Owner: 
 - [x] T-09 user — `team/USER_STEPS.md` Part 1. 1.1-1.4 done 2026-11-19 (AWS project eu-north-1, profile
       `woa`; LWA profile WOA; skill created, IDs in CONTEXT). 1.5: user runs `tools/deploy.sh` (T-17).
 - [x] T-11 user — (done 2026-12-03) `team/USER_STEPS.md` Part 2: skill endpoint, account linking, beta test invite for the family account (D-015).
-- [ ] T-12 user — Decide: email address for the privacy policy contact (now only GitHub issues).
+- [ ] T-12 user — **Now needed**: real users' data (Amazon IDs, MAC addresses) is stored; add a controller name + contact email to docs/privacy.html (EN+IT). Now only GitHub issues.
 - [x] T-13 user — (done 2026-12-03: "WOA - Wake on LAN", D-019) Decide: keep the name "WOA: Wake On Alexa" or use a fallback (see DECISIONS D-011).
 
 ### To do (agents)
+- [ ] T-22 agent — Cold starts: raise Lambda memory 256 -> 1024 MB (free, ~1% of free tier) and lazy-load boto3; re-measure p95 (D-017 follow-up).
+- [ ] T-23 agent — Improve onboarding: 156 of 219 linked users never added a computer; make "open the setup page" the first line of the store description and of the Alexa-side text; consider a hint when Discover finds no computers.
+- [ ] T-24 user + agent — Raise `max_users` in DynamoDB CONFIG/SETTINGS and DynamoDB capacity 5 -> ~15 RCU/WCU (still free) before the cap is reached (~Feb 2027).
 - [ ] T-21 agent + user — Handle certification feedback (email to the Amazon Developer account); fix, re-validate, resubmit.
 - [ ] T-20 agent [opencode-ok] — Watch cold-start latency (TurnOn cold took 6.5 s at 128 MB; memory now 256 MB,
       D-017). If a cold TurnOn still exceeds ~4 s, move the boto3 Lambda client creation out of the

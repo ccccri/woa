@@ -87,6 +87,13 @@ Old eu-north-1 details, for reference only:
 Note: during setup an agent's page search read part of the hidden LWA client secret; consider
 "Reset Client Secret" on the LWA profile before going public (STATUS T-18).
 
+## Browser for links (2026-12-18)
+
+The default browser is Firefox (not controllable). Use Helium with Claude in Chrome (`tabs_create_mcp` + `navigate`),
+or `~/.local/bin/open-in-helium <url>` (host and distrobox). `aws login`: the sign-in page must be the new "Sign in
+to AWS" page with Google/GitHub buttons (click "Change to new experience" if it shows the IAM user form), then pick
+the account "Minimum Delightful Product".
+
 ## Glossary
 
 - **Magic packet**: Wake on LAN frame (6×`FF` + 16× MAC) broadcast on the LAN.
