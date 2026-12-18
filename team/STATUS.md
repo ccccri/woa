@@ -1,20 +1,18 @@
 # Project status
 
 **Last updated:** 2026-12-18 by claude
-**Phase:** 4 — LIVE in the Alexa skill store since 2026-12-07 ("WOA - Wake on LAN"); real users; monitoring
+**Phase:** 4 — LIVE in the Alexa skill store since 2026-12-07; update submitted for review 2026-12-18
 
 ## Next step
 
-The skill passed certification and has been **Live** since 2026-12-07 (console status "Live"; separate "In Dev"
-copy still exists). Usage report 2026-12-18 (AWS profile `woa`, CloudWatch, DynamoDB, Budgets):
-- Cost: 0.00 USD actual in December (budget `woa-cost-guard-v2`, credits excluded); credits 160 USD unused,
-  expire 2027-11-19 (billing is in the management account's Billing console).
-- Users: 219 linked the skill, 88 added >= 1 computer (97 computers), 247 wakes in 15 days, 0 failed sends;
-  cap 88/500 users (about +8/day, cap reached around early February at this rate), 244/100000 global wakes.
-- Lambda: 1361 skill + 1045 web calls in 30 days, 0 errors, 0 throttles; account concurrency limit 400.
-Open work (see T-22..T-25): cold starts (43% of requests, ~3.3 s; one Discover took 8.6 s, over Alexa's 8 s limit),
-privacy contact email for real third-party data (T-12), setup funnel (71% of linked users added no computer),
-decide whether to raise the 500-user cap before it is reached.
+WOA is **Live** (since 2026-12-07) with real users. On 2026-12-18 an update was deployed and a new listing version was
+**submitted for review** (live version stays until it is approved): clearer setup + "turn on only" text, personal-info
+declaration = Yes, EN/IT listings. Backend already updated (not tied to the review).
+- Waiting: Amazon's review of the update (email to the developer account). If it asks for changes, fix and resubmit (T-21).
+- Open for the owner: T-12 real name + contact email in the privacy policy (see COMPLIANCE.md); T-18 reset the LWA secret.
+- Monitoring numbers on 2026-12-18 (before the update): 0.00 USD spent, credits 160 USD unused (expire 2027-11-19), 88 users with
+  computers of 2000 cap, 219 linked, 0 Lambda errors. Cold start measured after the update: ~0.8 s (was ~3.3 s).
+- Retention job runs daily 03:30 UTC (first clocks started 2026-12-18; first deletions possible from 2027-01-17).
 
 ## Tasks
 

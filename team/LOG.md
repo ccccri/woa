@@ -16,6 +16,20 @@ Template (copy it to the top, below this header block):
 
 <!-- entries below -->
 
+## 2026-12-18 — claude — Fixes, retention, compliance and accessibility; update submitted
+**Request:** Do the needed fixes: more memory, say clearly that "turn off" does not work, auto-remove users who enable the skill but
+never configure it, check compliance (laws, accessibility, fonts), complete what was left.
+**Done:** Lambda memory 1024 MB + init-phase priming (cold start 3.3 s -> ~0.8 s measured), DynamoDB 15/15, `max_users` 2000;
+`woa-retention` (30-day link / 90-day account clean-up, dry-run tested then run; 156 clocks started, nothing deleted);
+"turn on only" in listings, site, terms and discovery description; site rewritten for WCAG 2.1 AA (axe 0 violations on 5 pages x 2
+languages, contrast checked in both themes, dark/light, skip link, data export button); privacy policy + terms rewritten (GDPR),
+accessibility statement, `team/COMPLIANCE.md`; skill listings updated in the console (it-IT, en-GB, en-US), personal-info
+declaration -> Yes, validation 0 errors, update submitted for review. Fixed a bug of my own (language buttons hidden by the selector).
+**Verified:** 61 tests (with moto), cfn-lint, live site/API smoke tests, 0 Lambda errors after deploy, CloudWatch cold-start reports.
+**Not done / open:** Controller real name + email (owner's choice, public). T-18. Amazon review pending. No Alexa API to disable a
+skill on a user's account, so retention deletes WOA's data only.
+**Next:** Watch the review email; decide T-12/T-18.
+
 ## 2026-12-18 — claude — Status report: skill is live, usage and cost review
 **Request:** Report on consumption, AWS credits, usage and possible bugs.
 **Done:** Re-installed the AWS CLI (it had been removed from ~/.local/bin; official installer, signature verified)
