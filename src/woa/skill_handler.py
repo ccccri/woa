@@ -12,7 +12,7 @@ import logging
 from . import alexa
 from .gateway import NoGrant
 from .lwa import AuthError, GrantError
-from .services import services
+from .services import prime, services
 
 log = logging.getLogger()
 log.setLevel(logging.INFO)
@@ -95,6 +95,7 @@ def accept_grant(svc, directive):
         return alexa.accept_grant_error("Could not complete authorization.")
     previous = svc.store.get_grant(user_id) or {}
     grant["region"] = previous.get("region")
+    grant["linked_at"] = int(svc.now())
     svc.store.put_grant(user_id, grant)
     return alexa.accept_grant_response()
 
@@ -169,3 +170,6 @@ def report_state(svc, directive):
     _, device = found
     return alexa.state_report(device["id"], directive["header"].get("correlationToken"),
                               token=_endpoint_token(directive), now=svc.now())
+
+
+prime()

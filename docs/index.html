@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
   <title>WOA - Wake on LAN</title>
   <meta name="description" content="Wake your computer with Alexa using Wake on LAN. Free and open source.">
   <link rel="icon" href="assets/icon-108.png">
@@ -10,12 +11,17 @@
   <script src="assets/i18n.js"></script>
 </head>
 <body>
-<main>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+<main id="main">
   <header class="top">
-    <img src="assets/icon-108.png" alt="">
+    <a href="./"><img src="assets/icon-108.png" alt="WOA, home"></a>
     <h1>WOA - Wake on LAN</h1>
-    <nav class="lang"><button data-lang="en">EN</button> <button data-lang="it">IT</button></nav>
+    <nav class="lang" aria-label="Language / Lingua">
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <button type="button" data-lang="it" lang="it" aria-label="Italiano" aria-pressed="false">IT</button>
+    </nav>
   </header>
+
   <p class="muted" data-i18n="tagline">Wake your computer with Alexa. Free, open source, forever.</p>
 
   <div lang="en">
@@ -25,21 +31,26 @@
         "magic packet". You need no extra device, app or open port at home.</p>
       <p><a class="btn" href="setup.html">Set up your computers</a></p>
     </div>
-    <div class="card">
-      <h2>Requirements</h2>
-      <ul>
-        <li>An Echo device (or another Alexa speaker with Wake on LAN support) on the same local network as the computer.</li>
-        <li>A computer with Wake on LAN enabled in the BIOS/UEFI and in the operating system, preferably on a cable.</li>
-        <li>WOA can only <b>turn computers on</b>. It cannot turn them off or tell whether they are on.</li>
-      </ul>
+    <div class="card notice">
+      <h2>It only turns computers ON</h2>
+      <p>Wake on LAN cannot switch a computer off, and WOA cannot tell whether it is on. "Alexa, turn off" will
+        not work: shut the computer down from the computer itself.</p>
     </div>
     <div class="card">
       <h2>How to start</h2>
       <ol>
         <li>Enable the <b>WOA - Wake on LAN</b> skill in the Alexa app and link your Amazon account.</li>
-        <li>Open the <a href="setup.html">setup page</a>, sign in with the same Amazon account and add your computers (name + MAC address).</li>
+        <li><b>Open the <a href="setup.html">setup page</a></b>, sign in with the same Amazon account and add your computer (name + MAC address). Without this step Alexa finds nothing.</li>
         <li>Say <b>"Alexa, discover devices"</b>, then <b>"Alexa, turn on &lt;name&gt;"</b>.</li>
       </ol>
+      <p class="muted">If you enable the skill but add no computer within 30 days, the link is removed automatically.</p>
+    </div>
+    <div class="card">
+      <h2>Requirements</h2>
+      <ul>
+        <li>An Echo device (or another Alexa speaker with Wake on LAN support) on the same local network as the computer.</li>
+        <li>A computer with Wake on LAN enabled in the BIOS/UEFI and in the operating system, preferably on a cable.</li>
+      </ul>
     </div>
   </div>
 
@@ -50,27 +61,31 @@
         "magic packet". In casa non servono dispositivi, app o porte aperte.</p>
       <p><a class="btn" href="setup.html">Configura i tuoi computer</a></p>
     </div>
-    <div class="card">
-      <h2>Requisiti</h2>
-      <ul>
-        <li>Un Echo (o un altro dispositivo Alexa con supporto Wake on LAN) nella stessa rete locale del computer.</li>
-        <li>Un computer con Wake on LAN attivo nel BIOS/UEFI e nel sistema operativo, meglio se collegato via cavo.</li>
-        <li>WOA può solo <b>accendere</b> i computer. Non li spegne e non sa dire se sono accesi.</li>
-      </ul>
+    <div class="card notice">
+      <h2>Può solo ACCENDERE i computer</h2>
+      <p>Il Wake on LAN non può spegnere un computer e WOA non sa dire se è acceso. "Alexa, spegni" non funziona:
+        spegni il computer dal computer stesso.</p>
     </div>
     <div class="card">
       <h2>Come iniziare</h2>
       <ol>
         <li>Attiva la skill <b>WOA - Wake on LAN</b> nell'app Alexa e collega il tuo account Amazon.</li>
-        <li>Apri la <a href="setup.html">pagina di configurazione</a>, accedi con lo stesso account Amazon e aggiungi i computer (nome + indirizzo MAC).</li>
+        <li><b>Apri la <a href="setup.html">pagina di configurazione</a></b>, accedi con lo stesso account Amazon e aggiungi il computer (nome + indirizzo MAC). Senza questo passaggio Alexa non trova niente.</li>
         <li>Di' <b>"Alexa, cerca dispositivi"</b>, poi <b>"Alexa, accendi &lt;nome&gt;"</b>.</li>
       </ol>
+      <p class="muted">Se attivi la skill ma non aggiungi nessun computer entro 30 giorni, il collegamento viene rimosso in automatico.</p>
+    </div>
+    <div class="card">
+      <h2>Requisiti</h2>
+      <ul>
+        <li>Un Echo (o un altro dispositivo Alexa con supporto Wake on LAN) nella stessa rete locale del computer.</li>
+        <li>Un computer con Wake on LAN attivo nel BIOS/UEFI e nel sistema operativo, meglio se collegato via cavo.</li>
+      </ul>
     </div>
   </div>
 
   <footer>
-    <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> ·
-    <a href="https://github.com/ccccri/woa">GitHub</a> · MIT License
+    <a href="./">WOA</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="accessibility.html">Accessibility</a> · <a href="https://github.com/ccccri/woa">GitHub</a> · MIT License
   </footer>
 </main>
 </body>

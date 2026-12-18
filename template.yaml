@@ -44,7 +44,7 @@ Globals:
   Function:
     Runtime: python3.14
     Architectures: [arm64]
-    MemorySize: 256
+    MemorySize: 1024   # more memory = more CPU = faster cold starts (D-022); still ~1% of the free tier
     CodeUri: src/
     Environment:
       Variables:
@@ -61,7 +61,7 @@ Resources:
     Properties:
       TableName: !Sub "${AWS::StackName}-data"
       BillingMode: PROVISIONED
-      ProvisionedThroughput: {ReadCapacityUnits: 5, WriteCapacityUnits: 5}
+      ProvisionedThroughput: {ReadCapacityUnits: 15, WriteCapacityUnits: 15}  # free tier allows 25/25
       AttributeDefinitions:
         - {AttributeName: pk, AttributeType: S}
         - {AttributeName: sk, AttributeType: S}
@@ -221,6 +221,7 @@ Resources:
       FunctionName: !Sub "${AWS::StackName}-killswitch"
       Description: Owner-only mode, then full stop, when the cost budget is exceeded
       Handler: woa.killswitch.lambda_handler
+      MemorySize: 256
       Timeout: 30
       Environment:
         Variables:
@@ -249,6 +250,29 @@ Resources:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-killswitch"
+      RetentionInDays: 14
+
+  # Daily data retention (D-021): removes unused links and accounts.
+  RetentionFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-retention"
+      Description: Deletes Alexa links with no computer after 30 days and unlinked accounts after 90 days
+      Handler: woa.retention.lambda_handler
+      MemorySize: 512
+      Timeout: 120
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref Table}
+      Events:
+        Daily:
+          Type: Schedule
+          Properties:
+            Schedule: cron(30 3 * * ? *)
+
+  RetentionFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-retention"
       RetentionInDays: 14
 
 Outputs:

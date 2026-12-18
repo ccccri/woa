@@ -34,16 +34,32 @@ _cached = None
 
 def _lambda_invoker():
     import json
-    import boto3
-    client = boto3.client("lambda")
     function_name = os.environ.get("AWS_LAMBDA_FUNCTION_NAME")
+    holder = {}
 
     def invoke(payload):
-        resp = client.invoke(FunctionName=function_name, InvocationType="Event",
-                             Payload=json.dumps(payload).encode())
+        if "client" not in holder:  # created on the first TurnOn only
+            import boto3
+            holder["client"] = boto3.client("lambda")
+        resp = holder["client"].invoke(
+            FunctionName=function_name, InvocationType="Event",
+            Payload=json.dumps(payload).encode())
         return resp.get("StatusCode") == 202
 
     return invoke
+
+
+def prime():
+    """Build the services at import time, inside Lambda's init phase.
+
+    Init runs with extra CPU, so importing boto3 and creating the clients there makes the first
+    request after a cold start much faster (D-022). Does nothing outside Lambda (no TABLE_NAME).
+    """
+    if os.environ.get("TABLE_NAME"):
+        try:
+            services()
+        except Exception:  # noqa: BLE001 - never fail init; the handler retries lazily
+            pass
 
 
 def services():

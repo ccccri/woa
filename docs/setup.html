@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
   <title>WOA - Set up your computers</title>
   <link rel="icon" href="assets/icon-108.png">
   <link rel="stylesheet" href="assets/style.css">
@@ -11,31 +12,42 @@
   <script src="assets/setup.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 <div id="amazon-root"></div>
-<main>
+<main id="main">
   <header class="top">
-    <a href="./"><img src="assets/icon-108.png" alt="WOA"></a>
+    <a href="./"><img src="assets/icon-108.png" alt="WOA, home"></a>
     <h1 data-i18n="setupTitle">Set up your computers</h1>
-    <nav class="lang"><button data-lang="en">EN</button> <button data-lang="it">IT</button></nav>
+    <nav class="lang" aria-label="Language / Lingua">
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <button type="button" data-lang="it" lang="it" aria-label="Italiano" aria-pressed="false">IT</button>
+    </nav>
   </header>
 
-  <section id="signed-out" class="card">
+  <section class="card notice" aria-labelledby="off-title">
+    <h2 id="off-title" data-i18n="offTitle">WOA can only turn computers on</h2>
+    <p data-i18n="offNote">Say "Alexa, turn on &lt;name&gt;". "Turn off" does not work.</p>
+  </section>
+
+  <section id="signed-out" class="card" aria-labelledby="signin-title">
+    <h2 id="signin-title" data-i18n="signIn">Sign in with Amazon</h2>
     <p data-i18n="signInIntro">Sign in with the same Amazon account you use with Alexa.</p>
-    <button id="sign-in" class="btn" data-i18n="signIn">Sign in with Amazon</button>
-    <p id="config-error" class="msg err" hidden data-i18n="notConfigured"></p>
+    <button type="button" id="sign-in" class="btn" data-i18n="signIn">Sign in with Amazon</button>
+    <p id="config-error" class="msg err" role="alert" hidden data-i18n="notConfigured"></p>
   </section>
 
   <section id="signed-in" hidden>
-    <div class="card">
+    <section class="card" aria-labelledby="computers-title">
       <p id="link-status"></p>
       <p id="link-help" class="muted" hidden data-i18n="notLinkedHelp"></p>
-      <h2 data-i18n="yourComputers">Your computers</h2>
+      <p id="link-nocomputer" class="muted" hidden data-i18n="linkedNoComputer"></p>
+      <h2 id="computers-title" data-i18n="yourComputers">Your computers</h2>
       <ul id="devices" class="devices"></ul>
       <p id="no-devices" class="muted" hidden data-i18n="noComputers"></p>
-    </div>
+    </section>
 
-    <div class="card">
-      <h2 data-i18n="addTitle">Add a computer</h2>
+    <section class="card" aria-labelledby="add-title">
+      <h2 id="add-title" data-i18n="addTitle">Add a computer</h2>
       <form id="add-form" class="add" autocomplete="off">
         <div>
           <label for="name" data-i18n="nameLabel">Name</label>
@@ -44,15 +56,16 @@
         <div>
           <label for="mac" data-i18n="macLabel">MAC address</label>
           <input id="mac" name="mac" placeholder="C8:7F:54:0B:30:C5" maxlength="23" required
-                 spellcheck="false" autocapitalize="characters">
+                 spellcheck="false" autocapitalize="characters" aria-describedby="mac-hint">
+          <p id="mac-hint" class="hint">C8:7F:54:0B:30:C5</p>
         </div>
         <button class="btn" type="submit" data-i18n="add">Add</button>
       </form>
       <p id="msg" class="msg" role="status"></p>
-    </div>
+    </section>
 
-    <div class="card">
-      <h2 data-i18n="macHelpTitle">How to find the MAC address</h2>
+    <section class="card" aria-labelledby="mac-help-title">
+      <h2 id="mac-help-title" data-i18n="macHelpTitle">How to find the MAC address</h2>
       <div lang="en">
         <ul>
           <li><b>Windows:</b> open Command Prompt and run <code>getmac /v</code>. Use the "Physical Address" of the Ethernet adapter.</li>
@@ -69,17 +82,19 @@
         </ul>
         <p class="muted">Il Wake on LAN funziona meglio via cavo. Attivalo nel BIOS/UEFI e nelle impostazioni della scheda di rete.</p>
       </div>
-    </div>
+    </section>
 
     <p>
-      <button id="sign-out" class="btn secondary" data-i18n="signOut">Sign out</button>
-      <button id="delete-all" class="btn danger" data-i18n="deleteAll">Delete all my data</button>
+      <button type="button" id="sign-out" class="btn secondary" data-i18n="signOut">Sign out</button>
+      <button type="button" id="export-data" class="btn secondary" data-i18n="exportData">Download my data</button>
+      <button type="button" id="delete-all" class="btn danger" data-i18n="deleteAll">Delete all my data</button>
     </p>
+    <p class="muted" data-i18n="retentionNote">Unused data is deleted automatically, see the privacy policy.</p>
   </section>
 
   <footer>
     <a href="./">WOA</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> ·
-    <a href="https://github.com/ccccri/woa">GitHub</a>
+    <a href="accessibility.html">Accessibility</a> · <a href="https://github.com/ccccri/woa">GitHub</a>
   </footer>
 </main>
 </body>

@@ -176,3 +176,29 @@ per user per month, 100000 wakes per month in total (about a third of the always
 allowance). Settings in DynamoDB `CONFIG/SETTINGS`; owner id never in the repo.
 **Why:** The user asked for a guaranteed margin of about 100 wakes per month for their own
 account, while everybody else's usage counts against the same AWS free tier.
+
+## D-021 — Automatic data retention (daily job)
+2026-12-18 · user (request) + claude
+**Decision:** `woa-retention` (EventBridge cron 03:30 UTC) deletes (a) the Alexa authorization of users who enabled the skill
+but added no computer within **30 days** of linking (`GRANT.linked_at`, reset on every AcceptGrant), and (b) accounts with
+computers but no authorization for **90 days** (since the last computer was added). Owners are exempt. Grants created before
+the job existed have no `linked_at`: the first run starts their clock, so nothing is deleted on day one.
+**Why:** The owner asked for an automatic clean-up of users who never configure anything; it also implements GDPR data
+minimisation. **Limit:** Alexa offers no API for a skill to disable itself on a user's account, so the skill stays enabled in
+their Alexa app but holds no data; the setup page tells them to disable and re-enable it to link again.
+**Dry run:** invoke the function with `{"dry_run": true}` to see counts without deleting.
+
+## D-022 — Faster cold starts and more headroom
+2026-12-18 · claude
+**Decision:** Lambda memory 256 -> **1024 MB** (killswitch 256, retention 512); heavy imports and service construction moved
+to the init phase (`prime()` at import; the Lambda client is created on the first TurnOn); DynamoDB capacity 5/5 -> **15/15**
+(free tier allows 25/25); `max_users` 500 -> **2000** (DynamoDB `CONFIG/SETTINGS`, no redeploy).
+**Why:** 43% of requests were cold starts taking ~3.3 s and one Discover took 8.6 s (Alexa's limit is 8 s). More memory means more
+CPU. Free-tier impact: Lambda GB-seconds stay around 1-2% of 400,000 even with 50x the users.
+
+## D-023 — "Turn off" is explained instead of faked
+2026-12-18 · user + claude
+**Decision:** TurnOff keeps returning NOT_SUPPORTED_IN_CURRENT_MODE (never pretend the PC was switched off). The limit is stated first
+in the store description (EN/IT), on the home and setup pages, in the terms and in the Alexa device description
+("Wake on LAN: turns the computer ON only ... Solo accensione.").
+**Why:** 78 TurnOff commands (24% of all on/off commands) in 15 days got an error and users were confused.

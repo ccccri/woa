@@ -35,13 +35,13 @@ Status: `[x]` done · `[ ]` to do · `[~]` in progress · `[!]` blocked. Owner: 
 - [x] T-09 user — `team/USER_STEPS.md` Part 1. 1.1-1.4 done 2026-11-19 (AWS project eu-north-1, profile
       `woa`; LWA profile WOA; skill created, IDs in CONTEXT). 1.5: user runs `tools/deploy.sh` (T-17).
 - [x] T-11 user — (done 2026-12-03) `team/USER_STEPS.md` Part 2: skill endpoint, account linking, beta test invite for the family account (D-015).
-- [ ] T-12 user — **Now needed**: real users' data (Amazon IDs, MAC addresses) is stored; add a controller name + contact email to docs/privacy.html (EN+IT). Now only GitHub issues.
+- [~] T-12 user — (policy rewritten 2026-12-18 with the GitHub handle as controller; still needs a real name + email, see COMPLIANCE.md) **Now needed**: real users' data (Amazon IDs, MAC addresses) is stored; add a controller name + contact email to docs/privacy.html (EN+IT). Now only GitHub issues.
 - [x] T-13 user — (done 2026-12-03: "WOA - Wake on LAN", D-019) Decide: keep the name "WOA: Wake On Alexa" or use a fallback (see DECISIONS D-011).
 
 ### To do (agents)
-- [ ] T-22 agent — Cold starts: raise Lambda memory 256 -> 1024 MB (free, ~1% of free tier) and lazy-load boto3; re-measure p95 (D-017 follow-up).
-- [ ] T-23 agent — Improve onboarding: 156 of 219 linked users never added a computer; make "open the setup page" the first line of the store description and of the Alexa-side text; consider a hint when Discover finds no computers.
-- [ ] T-24 user + agent — Raise `max_users` in DynamoDB CONFIG/SETTINGS and DynamoDB capacity 5 -> ~15 RCU/WCU (still free) before the cap is reached (~Feb 2027).
+- [x] T-22 agent — (done 2026-12-18, D-022) Cold starts: memory 1024 MB + init-phase priming; re-measure after deploy.
+- [x] T-23 agent — (done 2026-12-18) Onboarding: setup steps and "turn on only" first in the store description, home and setup page; 30-day clean-up (D-021).
+- [x] T-24 agent — (done 2026-12-18, D-022) DynamoDB 15/15 and `max_users` 2000.
 - [ ] T-21 agent + user — Handle certification feedback (email to the Amazon Developer account); fix, re-validate, resubmit.
 - [ ] T-20 agent [opencode-ok] — Watch cold-start latency (TurnOn cold took 6.5 s at 128 MB; memory now 256 MB,
       D-017). If a cold TurnOn still exceeds ~4 s, move the boto3 Lambda client creation out of the

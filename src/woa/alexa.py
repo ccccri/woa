@@ -5,7 +5,7 @@ import uuid
 
 MANUFACTURER = "WOA - Wake On Alexa"
 MODEL = "Wake on LAN computer"
-DESCRIPTION = "Computer woken up with Wake on LAN by your Echo"
+DESCRIPTION = "Wake on LAN: turns the computer ON only, it cannot turn it off. Solo accensione."
 
 
 def iso_time(epoch=None):

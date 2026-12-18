@@ -74,6 +74,8 @@
     const el = $("msg");
     el.textContent = text || "";
     el.className = "msg" + (kind ? " " + kind : "");
+    // Errors are announced immediately, confirmations politely.
+    el.setAttribute("role", kind === "err" ? "alert" : "status");
   }
 
   function show(signedIn) {
@@ -89,6 +91,7 @@
     badge.textContent = state.linked ? t("linked") : t("notLinked");
     status.appendChild(badge);
     $("link-help").hidden = state.linked;
+    $("link-nocomputer").hidden = !(state.linked && state.devices.length === 0);
 
     const list = $("devices");
     list.textContent = "";
@@ -106,6 +109,7 @@
       const del = document.createElement("button");
       del.className = "btn secondary";
       del.textContent = t("remove");
+      del.setAttribute("aria-label", t("removeNamed", { name: d.name }));
       del.addEventListener("click", () => removeDevice(d));
       li.append(text, del);
       list.appendChild(li);
@@ -154,6 +158,23 @@
     }
   }
 
+  function exportData() {
+    const data = {
+      exported_at: new Date().toISOString(),
+      alexa_skill_linked: state.linked,
+      computers: state.devices.map((d) => ({ name: d.name, mac_address: d.mac, added: d.added })),
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "woa-my-data.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
+    setMsg(t("exportedMsg"), "ok");
+  }
+
   async function deleteAll() {
     if (!confirm(t("confirmDeleteAll"))) return;
     try {
@@ -175,6 +196,7 @@
     $("sign-in").addEventListener("click", signIn);
     $("sign-out").addEventListener("click", signOut);
     $("delete-all").addEventListener("click", deleteAll);
+    $("export-data").addEventListener("click", exportData);
     $("add-form").addEventListener("submit", addDevice);
     document.addEventListener("woa-lang", render);
     refresh();

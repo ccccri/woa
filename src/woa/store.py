@@ -58,6 +58,7 @@ class DynamoStore:
         return {
             "access_token": item["access_token"], "refresh_token": item["refresh_token"],
             "expires_at": int(item["expires_at"]), "region": item.get("region"),
+            "linked_at": int(item["linked_at"]) if "linked_at" in item else None,
         }
 
     def put_grant(self, user_id, grant):
@@ -65,7 +66,41 @@ class DynamoStore:
                 "refresh_token": grant["refresh_token"], "expires_at": int(grant["expires_at"])}
         if grant.get("region"):
             item["region"] = grant["region"]
+        if grant.get("linked_at"):
+            item["linked_at"] = int(grant["linked_at"])
         self.table.put_item(Item=item)
+
+    def set_linked_at(self, user_id, when):
+        """Start the retention clock of a grant that has none (never creates the item)."""
+        from botocore.exceptions import ClientError
+        try:
+            self.table.update_item(
+                Key={"pk": _user(user_id), "sk": "GRANT"},
+                UpdateExpression="SET linked_at = :t", ConditionExpression="attribute_exists(pk)",
+                ExpressionAttributeValues={":t": int(when)})
+        except ClientError as err:
+            if err.response["Error"]["Code"] != "ConditionalCheckFailedException":
+                raise
+
+    def list_accounts(self):
+        """Summary of every user, for the retention job: {user_id: {...}} (one table scan)."""
+        accounts, kwargs = {}, {"ProjectionExpression": "pk, sk, created_at, linked_at"}
+        while True:
+            page = self.table.scan(**kwargs)
+            for it in page.get("Items", []):
+                if not it["pk"].startswith("USER#"):
+                    continue
+                acc = accounts.setdefault(it["pk"][len("USER#"):], {
+                    "devices": 0, "last_device_at": 0, "has_grant": False, "linked_at": None})
+                if it["sk"].startswith("DEVICE#"):
+                    acc["devices"] += 1
+                    acc["last_device_at"] = max(acc["last_device_at"], int(it.get("created_at", 0)))
+                elif it["sk"] == "GRANT":
+                    acc["has_grant"] = True
+                    acc["linked_at"] = int(it["linked_at"]) if "linked_at" in it else None
+            if "LastEvaluatedKey" not in page:
+                return accounts
+            kwargs["ExclusiveStartKey"] = page["LastEvaluatedKey"]
 
     def delete_grant(self, user_id):
         self.table.delete_item(Key={"pk": _user(user_id), "sk": "GRANT"})
@@ -164,6 +199,25 @@ class MemoryStore:
 
     def delete_grant(self, user_id):
         self.grants.pop(user_id, None)
+
+    def set_linked_at(self, user_id, when):
+        if user_id in self.grants:
+            self.grants[user_id]["linked_at"] = int(when)
+
+    def list_accounts(self):
+        accounts = {}
+        for user_id in set(self.devices) | set(self.grants):
+            devs = self.devices.get(user_id, {})
+            grant = self.grants.get(user_id)
+            if not devs and not grant:
+                continue
+            accounts[user_id] = {
+                "devices": len(devs),
+                "last_device_at": max((int(d.get("created_at", 0)) for d in devs.values()), default=0),
+                "has_grant": grant is not None,
+                "linked_at": grant.get("linked_at") if grant else None,
+            }
+        return accounts
 
     def delete_user(self, user_id):
         self.devices.pop(user_id, None)

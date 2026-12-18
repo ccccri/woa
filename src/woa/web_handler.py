@@ -15,11 +15,12 @@ import base64
 import json
 import logging
 import secrets
+import time
 
 from . import alexa
 from .gateway import NoGrant
 from .lwa import AuthError
-from .services import MAX_DEVICES, services
+from .services import MAX_DEVICES, prime, services
 from .validation import normalize_mac, normalize_name
 
 log = logging.getLogger()
@@ -57,7 +58,9 @@ def _body(event):
 
 
 def _public(device):
-    return {"id": device["id"], "name": device["name"], "mac": device["mac"]}
+    added = device.get("created_at")
+    return {"id": device["id"], "name": device["name"], "mac": device["mac"],
+            "added": time.strftime("%Y-%m-%d", time.gmtime(added)) if added else None}
 
 
 def _sync(svc, user_id, build):
@@ -141,3 +144,6 @@ def delete_account(svc, user_id):
         svc.limits.user_removed()
     svc.store.delete_user(user_id)
     return _reply(200, {"deleted": True})
+
+
+prime()

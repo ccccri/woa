@@ -33,6 +33,8 @@ Technical reference for WOA. Keep it in sync with the code (AGENTS.md §6).
 | `store.py` | `DynamoStore` (real) and `MemoryStore` (same API, tests). |
 | `services.py` | Builds `Services` from environment variables; tests build it with fakes. |
 | `validation.py` | MAC and friendly-name validation/normalization. |
+| `retention.py` | Daily job: removes unused links (30 d) and unlinked accounts (90 d) (D-021). |
+| `limits.py` / `killswitch.py` | Usage limits and two-stage cost kill switch (D-020). |
 | `net.py` | Minimal urllib HTTP client returning `Response(status, json_body)`. |
 
 Every handler accepts `svc=` so tests can inject `tests/fakes.make_services()`.
@@ -97,7 +99,7 @@ Invalid token → empty endpoint list (logged).
 | pk | sk | Attributes |
 | --- | --- | --- |
 | `USER#<user_id>` | `DEVICE#<endpoint_id>` | `name`, `mac`, `created_at` |
-| `USER#<user_id>` | `GRANT` | `access_token`, `refresh_token`, `expires_at`, `region` |
+| `USER#<user_id>` | `GRANT` | `access_token`, `refresh_token`, `expires_at`, `region`, `linked_at` |
 | `USER#<user_id>` | `WAKES#YYYY-MM` | `n`, `ttl` (monthly wake counter) |
 | `STATS` | `USERS` / `WAKES#YYYY-MM` | `n` (registered users / global monthly wakes) |
 | `CONFIG` | `SETTINGS` | owners, mode, limits (D-020) |

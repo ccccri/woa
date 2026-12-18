@@ -3,52 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
   <title>WOA - Terms of Use</title>
   <link rel="icon" href="assets/icon-108.png">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/i18n.js"></script>
 </head>
 <body>
-<main>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+<main id="main">
   <header class="top">
-    <a href="./"><img src="assets/icon-108.png" alt="WOA"></a>
+    <a href="./"><img src="assets/icon-108.png" alt="WOA, home"></a>
     <h1>Terms</h1>
-    <nav class="lang"><button data-lang="en">EN</button> <button data-lang="it">IT</button></nav>
+    <nav class="lang" aria-label="Language / Lingua">
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <button type="button" data-lang="it" lang="it" aria-label="Italiano" aria-pressed="false">IT</button>
+    </nav>
   </header>
 
   <div lang="en">
-    <p class="muted">Last updated: 3 December 2026</p>
+    <p class="muted">Last updated: 18 December 2026</p>
     <ol>
       <li>WOA - Wake on LAN is a free, open source project released under the
         <a href="https://github.com/ccccri/woa/blob/main/LICENSE">MIT License</a>. There is no fee and no subscription.</li>
-      <li>The service is provided "as is", without warranty of any kind and without guaranteed availability. It may change
-        or stop at any time.</li>
-      <li>Waking a computer depends on your hardware, network, Echo device and Amazon's services. WOA cannot guarantee that
-        a computer will turn on.</li>
+      <li><b>WOA can only turn computers on.</b> It cannot turn them off and cannot tell whether they are on.</li>
+      <li>Waking a computer depends on your hardware, your network, your Echo device and Amazon's services. WOA cannot
+        guarantee that a computer will turn on.</li>
       <li>Only add computers that you own or are allowed to manage.</li>
-      <li>WOA is not affiliated with or endorsed by Amazon. Alexa and all related marks are trademarks of Amazon.com, Inc. or
-        its affiliates.</li>
-      <li>See the <a href="privacy.html">privacy policy</a> for how data is handled.</li>
+      <li><b>Fair use.</b> To keep the service free for everyone, limits apply: a maximum number of users, a monthly
+        number of wake requests per user and in total, and up to 20 computers per user. The developer may change the
+        limits, refuse new users or pause the service, for example to stay within the free tier of its hosting.</li>
+      <li>Unused data is deleted automatically (see the <a href="privacy.html">privacy policy</a>).</li>
+      <li>The service is provided "as is", without warranty and without guaranteed availability; it may change or stop at
+        any time. Nothing here limits rights or liability that cannot be excluded by law.</li>
+      <li>WOA is not affiliated with or endorsed by Amazon. Alexa, Echo and all related marks are trademarks of Amazon.com,
+        Inc. or its affiliates.</li>
+      <li>These terms are governed by Italian law, without prejudice to the mandatory consumer protections of your country.</li>
     </ol>
   </div>
 
   <div lang="it" hidden>
-    <p class="muted">Ultimo aggiornamento: 3 dicembre 2026</p>
+    <p class="muted">Ultimo aggiornamento: 18 dicembre 2026</p>
     <ol>
       <li>WOA - Wake on LAN è un progetto gratuito e open source rilasciato con
         <a href="https://github.com/ccccri/woa/blob/main/LICENSE">licenza MIT</a>. Non ci sono costi né abbonamenti.</li>
-      <li>Il servizio è fornito "così com'è", senza garanzie di alcun tipo e senza disponibilità garantita. Può cambiare o
-        cessare in qualunque momento.</li>
-      <li>L'accensione di un computer dipende dal tuo hardware, dalla rete, dal dispositivo Echo e dai servizi di Amazon. WOA
-        non può garantire che un computer si accenda.</li>
+      <li><b>WOA può solo accendere i computer.</b> Non li spegne e non sa dire se sono accesi.</li>
+      <li>L'accensione di un computer dipende dal tuo hardware, dalla rete, dal dispositivo Echo e dai servizi di Amazon.
+        WOA non può garantire che un computer si accenda.</li>
       <li>Aggiungi solo computer di tua proprietà o che sei autorizzato a gestire.</li>
-      <li>WOA non è affiliato né approvato da Amazon. Alexa e i marchi correlati sono marchi di Amazon.com, Inc. o delle sue
-        società affiliate.</li>
-      <li>Consulta l'<a href="privacy.html">informativa sulla privacy</a> per il trattamento dei dati.</li>
+      <li><b>Uso equo.</b> Per mantenere il servizio gratuito per tutti si applicano dei limiti: un numero massimo di utenti,
+        un numero mensile di richieste di accensione per utente e in totale, e fino a 20 computer per utente. Lo sviluppatore
+        può cambiare i limiti, rifiutare nuovi utenti o sospendere il servizio, per esempio per restare nel livello
+        gratuito del suo hosting.</li>
+      <li>I dati non usati vengono cancellati in automatico (vedi l'<a href="privacy.html">informativa sulla privacy</a>).</li>
+      <li>Il servizio è fornito "così com'è", senza garanzie e senza disponibilità garantita; può cambiare o cessare in
+        qualunque momento. Nulla qui limita diritti o responsabilità che la legge non permette di escludere.</li>
+      <li>WOA non è affiliato né approvato da Amazon. Alexa, Echo e i marchi correlati sono marchi di Amazon.com, Inc. o
+        delle sue società affiliate.</li>
+      <li>Questi termini sono regolati dalla legge italiana, fatte salve le tutele inderogabili dei consumatori del tuo paese.</li>
     </ol>
   </div>
 
-  <footer><a href="./">WOA</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/ccccri/woa">GitHub</a></footer>
+  <footer>
+    <a href="./">WOA</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> ·
+    <a href="accessibility.html">Accessibility</a> · <a href="https://github.com/ccccri/woa">GitHub</a>
+  </footer>
 </main>
 </body>
 </html>

@@ -62,6 +62,24 @@ class DynamoStoreTest(unittest.TestCase):
         s.set_mode("owner_only")
         self.assertEqual(s.get_config(), {"mode": "owner_only"})
 
+    def test_accounts_and_linked_at(self):
+        s = self.store
+        s.put_device("u1", {"id": "woa-1", "name": "PC", "mac": "C8-7F-54-0B-30-C5", "created_at": 50})
+        s.put_device("u1", {"id": "woa-2", "name": "Laptop", "mac": "00-11-22-33-44-55", "created_at": 70})
+        s.put_grant("u1", {"access_token": "a", "refresh_token": "r", "expires_at": 10, "linked_at": 5})
+        s.put_grant("u2", {"access_token": "a", "refresh_token": "r", "expires_at": 10})
+        s.add_counter("USER#u1", "WAKES#2026-12")
+        s.put_token_user("hash", "u1", 100)
+        accounts = s.list_accounts()
+        self.assertEqual(accounts["u1"], {"devices": 2, "last_device_at": 70, "has_grant": True, "linked_at": 5})
+        self.assertEqual(accounts["u2"], {"devices": 0, "last_device_at": 0, "has_grant": True, "linked_at": None})
+        self.assertEqual(set(accounts), {"u1", "u2"})
+        s.set_linked_at("u2", 99)
+        self.assertEqual(s.get_grant("u2")["linked_at"], 99)
+        s.set_linked_at("ghost", 1)  # never creates an item
+        self.assertIsNone(s.get_grant("ghost"))
+        self.assertEqual(s.get_grant("u1")["linked_at"], 5)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -94,6 +94,13 @@ or `~/.local/bin/open-in-helium <url>` (host and distrobox). `aws login`: the si
 to AWS" page with Google/GitHub buttons (click "Change to new experience" if it shows the IAM user form), then pick
 the account "Minimum Delightful Product".
 
+## Accessibility audit (re-run after UI changes)
+
+Serve the site (`python3 -m http.server 8765 --bind 127.0.0.1` in `docs/`), open it in Helium with Claude in Chrome, inject
+`https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js` with the javascript tool and run `axe.run()` with tags
+wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice for each page and language (reveal `#signed-in` on the setup page).
+Target: 0 violations. Contrast: compute ratios for the dark and light palettes in `docs/assets/style.css`.
+
 ## Glossary
 
 - **Magic packet**: Wake on LAN frame (6×`FF` + 16× MAC) broadcast on the LAN.

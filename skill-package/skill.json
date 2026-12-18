@@ -5,8 +5,8 @@
       "locales": {
         "en-US": {
           "name": "WOA - Wake on LAN",
-          "summary": "Turn on your computer with Alexa using Wake on LAN. Free and open source.",
-          "description": "Turn on your computer with your voice, from any Echo or from the Alexa app, even when you are away from home.\n\nWOA uses Alexa's built-in Wake on LAN support: your Echo, on the same network as the computer, sends the magic packet. No extra device, app or open port is needed at home. WOA is free and open source (github.com/ccccri/woa).\n\nHow to use it:\n1. Enable the skill and link your Amazon account.\n2. Open https://ccccri.github.io/woa/setup.html, sign in with the same Amazon account and add your computers (name and MAC address).\n3. Say \"Alexa, discover devices\".\n\nRequirements: an Echo device on the same local network as the computer, and Wake on LAN enabled on the computer (BIOS/UEFI and network card). WOA can only turn computers on: it cannot turn them off or report whether they are on.",
+          "summary": "Turn ON your computer with Alexa using Wake on LAN. Setup on the website needed. Free, open source.",
+          "description": "Turn ON your computer with your voice, from any Echo or from the Alexa app, even when you are away from home.\n\nIMPORTANT: WOA can only turn computers ON. It cannot turn them off, so \"turn off\" does not work.\n\nREQUIRED SETUP (2 minutes): after enabling the skill, open https://ccccri.github.io/woa/setup.html, sign in with the same Amazon account, add your computer (name and MAC address), then say \"Alexa, discover devices\". Without this step Alexa finds no device. If you enable the skill but add no computer within 30 days, the link is removed automatically.\n\nHow it works: WOA uses Alexa's built-in Wake on LAN support. Your Echo, on the same network as the computer, sends the magic packet. No extra device, app or open port is needed at home. WOA is free and open source (github.com/ccccri/woa).\n\nRequirements: an Echo device on the same local network as the computer, and Wake on LAN enabled on the computer (BIOS/UEFI and network card). WOA cannot tell whether the computer is on.\n\nPrivacy: your data is stored in the EU and you can download or delete it at any time on the setup page.",
           "examplePhrases": [
             "Alexa, turn on the computer",
             "Alexa, turn on office PC",
@@ -21,12 +21,13 @@
             "magic packet"
           ],
           "smallIconUri": "https://ccccri.github.io/woa/assets/icon-108.png",
-          "largeIconUri": "https://ccccri.github.io/woa/assets/icon-512.png"
+          "largeIconUri": "https://ccccri.github.io/woa/assets/icon-512.png",
+          "updatesDescription": "Clearer setup steps, note that WOA only turns computers on, faster responses, automatic removal of unused data, accessible website."
         },
         "en-GB": {
           "name": "WOA - Wake on LAN",
-          "summary": "Turn on your computer with Alexa using Wake on LAN. Free and open source.",
-          "description": "Turn on your computer with your voice, from any Echo or from the Alexa app, even when you are away from home.\n\nWOA uses Alexa's built-in Wake on LAN support: your Echo, on the same network as the computer, sends the magic packet. No extra device, app or open port is needed at home. WOA is free and open source (github.com/ccccri/woa).\n\nHow to use it:\n1. Enable the skill and link your Amazon account.\n2. Open https://ccccri.github.io/woa/setup.html, sign in with the same Amazon account and add your computers (name and MAC address).\n3. Say \"Alexa, discover devices\".\n\nRequirements: an Echo device on the same local network as the computer, and Wake on LAN enabled on the computer (BIOS/UEFI and network card). WOA can only turn computers on: it cannot turn them off or report whether they are on.",
+          "summary": "Turn ON your computer with Alexa using Wake on LAN. Setup on the website needed. Free, open source.",
+          "description": "Turn ON your computer with your voice, from any Echo or from the Alexa app, even when you are away from home.\n\nIMPORTANT: WOA can only turn computers ON. It cannot turn them off, so \"turn off\" does not work.\n\nREQUIRED SETUP (2 minutes): after enabling the skill, open https://ccccri.github.io/woa/setup.html, sign in with the same Amazon account, add your computer (name and MAC address), then say \"Alexa, discover devices\". Without this step Alexa finds no device. If you enable the skill but add no computer within 30 days, the link is removed automatically.\n\nHow it works: WOA uses Alexa's built-in Wake on LAN support. Your Echo, on the same network as the computer, sends the magic packet. No extra device, app or open port is needed at home. WOA is free and open source (github.com/ccccri/woa).\n\nRequirements: an Echo device on the same local network as the computer, and Wake on LAN enabled on the computer (BIOS/UEFI and network card). WOA cannot tell whether the computer is on.\n\nPrivacy: your data is stored in the EU and you can download or delete it at any time on the setup page.",
           "examplePhrases": [
             "Alexa, turn on the computer",
             "Alexa, turn on office PC",
@@ -41,12 +42,13 @@
             "magic packet"
           ],
           "smallIconUri": "https://ccccri.github.io/woa/assets/icon-108.png",
-          "largeIconUri": "https://ccccri.github.io/woa/assets/icon-512.png"
+          "largeIconUri": "https://ccccri.github.io/woa/assets/icon-512.png",
+          "updatesDescription": "Clearer setup steps, note that WOA only turns computers on, faster responses, automatic removal of unused data, accessible website."
         },
         "it-IT": {
           "name": "WOA - Wake on LAN",
-          "summary": "Accendi il computer con Alexa tramite Wake on LAN. Gratis e open source.",
-          "description": "Accendi il computer con la voce, da qualunque Echo o dall'app Alexa, anche quando sei fuori casa.\n\nWOA usa il supporto Wake on LAN integrato in Alexa: il tuo Echo, nella stessa rete del computer, invia il magic packet. In casa non servono dispositivi, app o porte aperte. WOA è gratuito e open source (github.com/ccccri/woa).\n\nCome si usa:\n1. Attiva la skill e collega il tuo account Amazon.\n2. Apri https://ccccri.github.io/woa/setup.html, accedi con lo stesso account Amazon e aggiungi i computer (nome e indirizzo MAC).\n3. Di' \"Alexa, cerca dispositivi\".\n\nRequisiti: un Echo nella stessa rete locale del computer e il Wake on LAN attivo sul computer (BIOS/UEFI e scheda di rete). WOA può solo accendere i computer: non li spegne e non sa dire se sono accesi.",
+          "summary": "Accendi il computer con Alexa tramite Wake on LAN. Serve una configurazione sul sito. Gratis e open source.",
+          "description": "Accendi il computer con la voce, da qualunque Echo o dall'app Alexa, anche quando sei fuori casa.\n\nIMPORTANTE: WOA può solo ACCENDERE i computer. Non li spegne, quindi \"spegni\" non funziona.\n\nCONFIGURAZIONE NECESSARIA (2 minuti): dopo aver attivato la skill, apri https://ccccri.github.io/woa/setup.html, accedi con lo stesso account Amazon, aggiungi il tuo computer (nome e indirizzo MAC), poi di' \"Alexa, cerca dispositivi\". Senza questo passaggio Alexa non trova nessun dispositivo. Se attivi la skill ma non aggiungi nessun computer entro 30 giorni, il collegamento viene rimosso in automatico.\n\nCome funziona: WOA usa il supporto Wake on LAN integrato in Alexa. Il tuo Echo, nella stessa rete del computer, invia il magic packet. In casa non servono dispositivi, app o porte aperte. WOA è gratuito e open source (github.com/ccccri/woa).\n\nRequisiti: un Echo nella stessa rete locale del computer e il Wake on LAN attivo sul computer (BIOS/UEFI e scheda di rete). WOA non sa dire se il computer è acceso.\n\nPrivacy: i tuoi dati sono conservati nell'UE e puoi scaricarli o cancellarli in qualsiasi momento dalla pagina di configurazione.",
           "examplePhrases": [
             "Alexa, accendi il computer",
             "Alexa, accendi PC ufficio",
@@ -61,7 +63,8 @@
             "accensione"
           ],
           "smallIconUri": "https://ccccri.github.io/woa/assets/icon-108.png",
-          "largeIconUri": "https://ccccri.github.io/woa/assets/icon-512.png"
+          "largeIconUri": "https://ccccri.github.io/woa/assets/icon-512.png",
+          "updatesDescription": "Passaggi di configurazione più chiari, avviso che WOA può solo accendere i computer, risposte più veloci, rimozione automatica dei dati non usati, sito accessibile."
         }
       },
       "isAvailableWorldwide": false,
@@ -89,7 +92,7 @@
     ],
     "privacyAndCompliance": {
       "allowsPurchases": false,
-      "usesPersonalInfo": false,
+      "usesPersonalInfo": true,
       "isChildDirected": false,
       "isExportCompliant": true,
       "containsAds": false,
